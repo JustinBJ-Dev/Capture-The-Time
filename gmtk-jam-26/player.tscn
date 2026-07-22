@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://fm1tcemd3scj"]
+
+[ext_resource type="Script" uid="uid://b53dk0kbml848" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bvaqyraw4v7v1" path="res://Placeholder assets/Tiles/Transparent/tile_0261.png" id="2_i3pqv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p7o00"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pj23d"]
+radius = 5.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1544653373]
+collision_mask = 2
+script = ExtResource("1_onrkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
+sprite_frames = SubResource("SpriteFrames_p7o00")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1272747186]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_pj23d")
