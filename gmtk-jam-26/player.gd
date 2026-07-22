@@ -13,6 +13,13 @@ extends CharacterBody2D
 @export var acceleration: int
 @export var decceleration: int
 
+@export_subgroup("Sliding")
+@export var speed_multiplier: float = 1.5
+@export var slide_accel: int
+@export var slide_deccel: int
+@export var slide_timer: float = 2
+var is_sliding: bool = false
+
 @export_group("")
 
 func _physics_process(delta):
@@ -21,6 +28,7 @@ func _physics_process(delta):
 	handle_gravity(delta)
 	handle_running(delta)
 	handle_jump(delta)
+	handle_slide(delta)
 	
 	move_and_slide()
 
@@ -43,4 +51,17 @@ func handle_running(delta: float) -> void:
 func handle_jump(delta: float) -> void:
 	if is_on_floor() and Input.is_action_just_pressed("Up"):
 		velocity.y = jump_force
+	pass
+
+func handle_slide(delta: float) -> void:
+	var x_movement = Input.get_axis("Left", "Right")
+	var target_speed = speed * speed_multiplier
+	
+	if Input.is_action_just_pressed("Down") and is_on_floor() and is_sliding == false:
+		velocity.x = x_movement * delta * target_speed
+		pass
+	
+
+func update_slide_timer(delta: float) -> void:
+	
 	pass
