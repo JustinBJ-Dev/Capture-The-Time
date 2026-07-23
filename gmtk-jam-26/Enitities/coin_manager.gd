@@ -11,6 +11,6 @@ func _process(delta):
 	pass
 
 func coins_collected() -> void:
-	print("dang")
+	Score_Tracker.coinsCollects += 1
 	LevelManager.add_time(3.0)
 	pass

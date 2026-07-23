@@ -1,25 +1,38 @@
 class_name  Manager extends Node2D
 
+@export var NextScene: StringName = &"FILL ME"
+
+@export_group("Node")
 @export var LevelTimer: Timer
-@export var TimerLabel: Label
+@export var TimerLabel: TimeGUI
 @export var Coin_Manager: CoinManager
 @export var LevelPortal: Portal
 var flag_count : int = 0
-# Called when the node enters the scene tree for the first time.
+
+@export_group("Penalty Timer")
+var penTimer: float = 0
+@export var pen_1: float = 5
+@export var pen_2: float = 10
 
 func _ready():
 	for i in get_children():
 		if i is Coin:
 			i.Coin_Collected.connect(Coin_Manager.coins_collected)
-			print(i)
+			Score_Tracker.totalCoins += 1
 		elif i is Flag:
 			flag_count += 1
 			i.collected.connect(_on_flag_collected)
+		elif i is Portal:
+			i.LevelFinished.connect(_change_scene)
+	
+	LevelTimer.timeout.connect(_time_penalty)
+	LevelTimer.timeout.connect(_change_scene)
 	pass # Replace with function body.
 
 
 func _process(delta):
-	TimerLabel.text = str(LevelTimer.time_left).pad_decimals(2)
+	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
+	penTimer += delta
 	pass
 
 func add_time(time : float) -> void:
@@ -29,9 +42,23 @@ func add_time(time : float) -> void:
 	LevelTimer.start()
 	pass
 
+func penalties() -> void:
+	if penTimer > pen_1:
+		Score_Tracker.penalize(0.3)
+	if  penTimer > pen_2:
+		Score_Tracker.penalize(0.5)
+	pass
+
+func _time_penalty() -> void:
+	Score_Tracker.penalize(0.7)
 
 func _on_flag_collected():
 	flag_count -= 1
 	
 	if flag_count == 0:
 		LevelPortal.Enabled = true
+
+func _change_scene() -> void:
+	penalties()
+	Scene_Loader.load_scene(NextScene)
+	pass

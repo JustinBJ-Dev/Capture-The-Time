@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="gmtk-jam26"
-run/main_scene="uid://cc5d6yd3y15g"
+run/main_scene="uid://de05kq0sod3w2"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Scene_Loader="*uid://b1ugc6ayoiids"
+Score_Tracker="*uid://bfow12hurto2j"
 
 [display]
 

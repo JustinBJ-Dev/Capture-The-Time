@@ -1,0 +1,62 @@
+extends Control
+
+var score: float
+
+@export_group("Labels")
+@export var TokensLabel: Label
+@export var SecondsLabel: Label
+
+@export_group("Grades")
+@export_subgroup("S")
+@export var S_Target_Score: float = 1
+@export var S_texture: TextureRect
+@export_subgroup("A")
+@export var A_Target_Score: float = 0.9
+@export var A_texture: TextureRect
+@export_subgroup("B")
+@export var B_Target_Score: float = 0.8
+@export var B_texture: TextureRect
+@export_subgroup("C")
+@export var C_Target_Score: float = 0.7
+@export var C_texture: TextureRect
+@export_subgroup("D")
+@export var D_Target_Score: float = 0.6
+@export var D_texture: TextureRect
+@export_subgroup("F")
+@export var F_Target_Score: float = 0.5
+@export var F_texture: TextureRect
+
+func _ready():
+	Score_Tracker.stop_tracking()
+	scoring_logic()
+	display_seconds_took()
+	
+	pass # Replace with function body.
+
+func display_tokens_collected() -> void:
+	TokensLabel.text = str(Score_Tracker.coinsCollects) + "/" + str(Score_Tracker.totalCoins)
+	pass
+
+func display_seconds_took() -> void:
+	SecondsLabel.text = str(Score_Tracker.time_took).pad_decimals(2)
+	pass
+
+func scoring_logic() -> void:
+	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty
+	
+	if score >= S_Target_Score:
+		S_texture.visible = true
+	elif score >= A_Target_Score:
+		A_texture.visible = true
+	elif score >= B_Target_Score:
+		B_texture.visible = true
+	elif score >= C_Target_Score:
+		C_texture.visible = true
+	elif score > D_Target_Score:
+		D_texture.visible = true
+	else:
+		F_texture.visible = true
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	pass

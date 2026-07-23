@@ -1,5 +1,6 @@
 class_name Portal extends Area2D
 
+signal  LevelFinished
 
 @export var Enabled : bool = false
 
@@ -14,5 +15,6 @@ func _process(delta):
 
 
 func _on_body_entered(body):
-	
+	if Enabled == true:
+		LevelFinished.emit()
 	pass # Replace with function body.

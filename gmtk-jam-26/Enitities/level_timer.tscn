@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://8ki2xkx8gybp"]
+
+[node name="Level Timer" type="Timer" unique_id=1977885977]
+wait_time = 15.0
+one_shot = true
+autostart = true

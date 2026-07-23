@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bf46rw6wr4t6x"]
+
+[ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_c6rcp"]
+[ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_sxshs"]
+[ext_resource type="TileSet" uid="uid://0q3qnfdqdsta" path="res://Placeholder assets/new_tile_set.tres" id="3_3bj1a"]
+[ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_rwpw5"]
+[ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_nispo"]
+[ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_sxshs"]
+
+[node name="Manager" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
+script = ExtResource("1_c6rcp")
+LevelTimer = NodePath("Level Timer")
+TimerLabel = NodePath("TimeLabel")
+Coin_Manager = NodePath("CoinManager")
+LevelPortal = NodePath("Portal")
+metadata/_custom_type_script = "uid://byusog4cfrr2b"
+
+[node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
+script = ExtResource("2_sxshs")
+LevelManager = NodePath("..")
+metadata/_custom_type_script = "uid://cqm2fndj3yhay"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1826903072]
+tile_set = ExtResource("3_3bj1a")
+
+[node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_rwpw5")]
+
+[node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_nispo")]
+
+[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_sxshs")]
