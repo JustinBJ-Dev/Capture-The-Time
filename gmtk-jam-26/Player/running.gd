@@ -2,13 +2,29 @@ extends State
 
 @export var Jump: State
 @export var Idle: State
+@export var Slide: State
+
+@export_group("Running")
+@export var set_speed: float = 2000
+@export var acceleration: float
+
+var starting_speed: int
+
+func enter_state() -> void:
+	starting_speed = parent.speed
+	parent.enable_horizantal_movement = true
 
 func update(delta: float) -> void:
-	if Input.is_action_just_pressed("Up") and parent.is_on_floor():
-		switch_state.emit(Jump)
+	parent.x_movement = Input.get_axis("Left", "Right")
 	
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
 		switch_state.emit(Idle)
+	
+	if Input.is_action_just_pressed("Down"):
+		switch_state.emit(Slide)
 
-func _physics_process(delta):
-	parent.speed = 10000
+func physics_update(delta: float) -> void:
+	if Input.is_action_just_pressed("Up") and parent.coyote_jumper == true:
+		switch_state.emit(Jump)
+		
+	parent.speed = lerp(parent.speed, set_speed*parent.x_movement, acceleration)

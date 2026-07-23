@@ -11,7 +11,7 @@ func _ready() -> void:
 	change_state(initail_state)
 
 func _process(delta):
-	print(active_state)
+	#print(active_state)
 	if active_state:
 		active_state.update(delta)
 

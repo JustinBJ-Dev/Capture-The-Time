@@ -1,5 +1,8 @@
 class_name  Player extends CharacterBody2D
 
+@export_group("Initial Properties")
+@export var facing_right: bool = true
+
 @export_group("Movement")
 
 @export_subgroup("Jump")
@@ -7,36 +10,67 @@ class_name  Player extends CharacterBody2D
 @export var jump_force: int = -300
 @export var max_fall_speed: int = 600
 @export var fall_multiplier: float = 2.0
+@export var coyote_time: float = 0.2
+var coyote_time_counter: float
+var coyote_jumper: bool
 
 @export_subgroup("Running")
-@export var speed: int = 2000
-@export var acceleration: int
-@export var decceleration: int
+@export var speed: float
 
 @export_subgroup("Sliding")
-@export var speed_multiplier: float = 1.5
-@export var slide_accel: int
-@export var slide_deccel: int
-@export var slide_timer: float = 2
+@export var slideCast: RayCast2D
 var is_sliding: bool = false
 
 @export_group("")
+var x_movement
+var enable_horizantal_movement: bool
+
+func _ready():
+	if facing_right == true:
+		x_movement = 1
+	else :
+		x_movement = -1
 
 func _physics_process(delta):
-	hori_movement(delta)
+	if enable_horizantal_movement == true:
+		hori_movement(delta)
 	
+	update_coyote_time(delta)
+		
+	 
 	handle_gravity(delta)
-	#handle_running(delta)
-	handle_jump(delta)
-	handle_slide(delta)
 	
 	move_and_slide()
 
+func update_coyote_time(delta: float) -> void:
+	if is_on_floor():
+		coyote_time_counter = coyote_time
+	else:
+		coyote_time_counter -= delta
+	
+	if coyote_time_counter <= 0:
+		coyote_jumper = false
+	else:
+		coyote_jumper = true
+
+func play_animation(name: StringName) -> void:
+	get_node("AnimatedSprite2D").play(name)
+	pass
+
+func standard_collider_enabled(enabled: bool) -> void:
+	if enabled == true:
+		get_node("Standard").disabled = false
+	if enabled == false:
+		get_node("Standard").disabled = true
+
+func sliding_collider_enabled(enabled: bool) -> void:
+	if enabled == true:
+		get_node("Sliding").disabled = false
+	if enabled == false:
+		get_node("Sliding").disabled = true
+
 func hori_movement(delta: float):
-	var x_movement = Input.get_axis("Left", "Right")
-	
-	velocity.x = x_movement * delta * speed
-	
+	velocity.x = delta * speed
 	pass
 
 func handle_gravity(delta: float) -> void:
@@ -47,28 +81,4 @@ func handle_gravity(delta: float) -> void:
 	
 	if velocity.y > max_fall_speed:
 		velocity.y = max_fall_speed
-	pass
-
-func handle_running(delta: float) -> void:
-	var x_movement = Input.get_axis("Left", "Right")
-	
-	velocity.x = x_movement * delta * speed
-	pass
-
-func handle_jump(delta: float) -> void:
-	if is_on_floor() and Input.is_action_just_pressed("Up"):
-		velocity.y = jump_force
-	pass
-
-func handle_slide(delta: float) -> void:
-	var x_movement = Input.get_axis("Left", "Right")
-	var target_speed = speed * speed_multiplier
-	
-	if Input.is_action_just_pressed("Down") and is_on_floor() and is_sliding == false:
-		velocity.x = x_movement * delta * target_speed
-		pass
-	
-
-func update_slide_timer(delta: float) -> void:
-	
 	pass

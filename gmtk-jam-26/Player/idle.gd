@@ -2,15 +2,25 @@ extends State
 
 @export var Run_State: State
 @export var Jump_State: State
+@export var Slide: State
+
+@export var decceleration: float
 
 func enter_state() -> void:
-	parent.speed = 0
+	parent.play_animation("Idle")
+	
 	pass
 
 func update(delta: float) -> void:
 	if Input.is_action_pressed("Left") or Input.is_action_pressed("Right") and parent.is_on_floor():
 		switch_state.emit(Run_State)
 	
+func physics_update(delta: float) -> void:
+	if parent.speed != 0:
+		parent.speed = lerp(parent.speed, 0.0, decceleration)
 	
-	if Input.is_action_just_pressed("Up"):
+	if Input.is_action_just_pressed("Up") and parent.coyote_jumper == true:
 		switch_state.emit(Jump_State)
+		
+	if Input.is_action_just_pressed("Down") and parent.is_on_floor():
+		switch_state.emit(Slide)
