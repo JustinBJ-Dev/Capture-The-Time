@@ -2,10 +2,41 @@
 
 [ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_c6rcp"]
 [ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_sxshs"]
-[ext_resource type="TileSet" uid="uid://0q3qnfdqdsta" path="res://Placeholder assets/new_tile_set.tres" id="3_3bj1a"]
+[ext_resource type="Texture2D" uid="uid://36it65al2v67" path="res://Custom Asset/Block-0.png" id="3_sxshs"]
 [ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_rwpw5"]
 [ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_nispo"]
 [ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_sxshs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bj1a"]
+texture = ExtResource("3_sxshs")
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 0, -8, 8, -8, 8, 8, -8, 8, -8, 0)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, 4, -4, 8, 0, 8, 8, -8, 8, -8, -8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, 0, 8, -4, 4, -8, 0)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, 4, 4, 0, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_c2jle"]
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_3bj1a")
 
 [node name="Manager" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_c6rcp")
@@ -21,7 +52,7 @@ LevelManager = NodePath("..")
 metadata/_custom_type_script = "uid://cqm2fndj3yhay"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1826903072]
-tile_set = ExtResource("3_3bj1a")
+tile_set = SubResource("TileSet_c2jle")
 
 [node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_rwpw5")]
 
