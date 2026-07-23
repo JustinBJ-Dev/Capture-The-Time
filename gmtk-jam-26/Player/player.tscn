@@ -45,7 +45,7 @@ radius = 4.0
 height = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "ledgeCast", "slideCast")]
-collision_mask = 2
+collision_mask = 6
 script = ExtResource("1_onrkg")
 sprite = NodePath("AnimatedSprite2D")
 gravity = 500
