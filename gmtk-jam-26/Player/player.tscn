@@ -38,7 +38,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
 radius = 6.0
-height = 16.0
+height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7o00"]
 radius = 4.0
@@ -62,11 +62,11 @@ sprite_frames = SubResource("SpriteFrames_p7o00")
 animation = &"Idle"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
-visible = false
-position = Vector2(0, 7)
+position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_i3pqv")
 
 [node name="Sliding" type="CollisionShape2D" parent="." unique_id=648379243]
+visible = false
 position = Vector2(0, 12)
 shape = SubResource("CapsuleShape2D_p7o00")
 
