@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://fm1tcemd3scj"]
+
+[ext_resource type="Script" uid="uid://b53dk0kbml848" path="res://Player/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://bvaqyraw4v7v1" path="res://Placeholder assets/Tiles/Transparent/tile_0261.png" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://qvxwhy41gdev" path="res://StateMachine/StateMachine.gd" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://bahprdkmdaifi" path="res://Player/idle.gd" id="4_k53q1"]
+[ext_resource type="Script" uid="uid://bmkj0u6wa6gfx" path="res://StateMachine/State.gd" id="4_sweqy"]
+[ext_resource type="Script" uid="uid://chyokb3jlb824" path="res://Player/running.gd" id="5_k53q1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
+atlas = ExtResource("2_i3pqv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p7o00"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqtel")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_i3pqv"]
+radius = 6.0
+height = 16.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7o00"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1544653373]
+collision_mask = 2
+script = ExtResource("1_onrkg")
+gravity = 500
+jump_force = -250
+speed = 10000
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
+scale = Vector2(1, 2)
+sprite_frames = SubResource("SpriteFrames_p7o00")
+
+[node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
+visible = false
+position = Vector2(0, 7)
+shape = SubResource("CapsuleShape2D_i3pqv")
+
+[node name="Sliding" type="CollisionShape2D" parent="." unique_id=648379243]
+shape = SubResource("CapsuleShape2D_p7o00")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
+script = ExtResource("3_hqtel")
+initail_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://qvxwhy41gdev"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "parent")]
+script = ExtResource("4_k53q1")
+Run_State = NodePath("../Running")
+Jump_State = NodePath("../Jump")
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
+
+[node name="Running" type="Node" parent="StateMachine" unique_id=1405756084 node_paths=PackedStringArray("Jump", "Idle", "parent")]
+script = ExtResource("5_k53q1")
+Jump = NodePath("../Jump")
+Idle = NodePath("../Idle")
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=681226262 node_paths=PackedStringArray("parent")]
+script = ExtResource("4_sweqy")
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"

@@ -1,4 +1,4 @@
-extends CharacterBody2D
+class_name  Player extends CharacterBody2D
 
 @export_group("Movement")
 
@@ -23,14 +23,21 @@ var is_sliding: bool = false
 @export_group("")
 
 func _physics_process(delta):
-	
+	hori_movement(delta)
 	
 	handle_gravity(delta)
-	handle_running(delta)
+	#handle_running(delta)
 	handle_jump(delta)
 	handle_slide(delta)
 	
 	move_and_slide()
+
+func hori_movement(delta: float):
+	var x_movement = Input.get_axis("Left", "Right")
+	
+	velocity.x = x_movement * delta * speed
+	
+	pass
 
 func handle_gravity(delta: float) -> void:
 	if velocity.y > 0:
