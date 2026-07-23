@@ -427,11 +427,12 @@ sources/0 = SubResource("TileSetAtlasSource_njov2")
 
 [node name="Node2D" type="Node2D" unique_id=1847930226]
 
-[node name="Manager" type="Node2D" parent="." unique_id=854194131 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager")]
+[node name="Manager" type="Node2D" parent="." unique_id=854194131 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_2au82")
 LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("CanvasLayer/Control/Label")
 Coin_Manager = NodePath("CoinManager")
+LevelPortal = NodePath("Portal")
 
 [node name="CoinManager" type="Node" parent="Manager" unique_id=1008062771 node_paths=PackedStringArray("LevelManager")]
 script = ExtResource("2_q1uvj")
@@ -456,8 +457,14 @@ position = Vector2(-224, 16)
 [node name="Flag" parent="Manager" unique_id=1634771857 instance=ExtResource("4_8tn2x")]
 position = Vector2(208, 56)
 
+[node name="Flag2" parent="Manager" unique_id=1077322353 instance=ExtResource("4_8tn2x")]
+position = Vector2(-104, -24)
+
 [node name="Coin" parent="Manager" unique_id=918545587 instance=ExtResource("6_ivycn")]
 position = Vector2(232, 101)
+
+[node name="Coin2" parent="Manager" unique_id=457276053 instance=ExtResource("6_ivycn")]
+position = Vector2(0, -56)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Manager" unique_id=1208298187]
 

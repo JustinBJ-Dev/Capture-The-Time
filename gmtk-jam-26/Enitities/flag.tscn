@@ -33,10 +33,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Flag" type="Area2D" unique_id=1634771857 node_paths=PackedStringArray("sprite")]
+[node name="Flag" type="Area2D" unique_id=1634771857 node_paths=PackedStringArray("sprite", "collision")]
 collision_layer = 4
 script = ExtResource("1_60s0a")
 sprite = NodePath("AnimatedSprite2D")
+collision = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064052518]
 shape = SubResource("RectangleShape2D_8lq66")
