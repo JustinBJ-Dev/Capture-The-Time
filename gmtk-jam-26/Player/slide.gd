@@ -19,10 +19,12 @@ func enter_state() -> void:
 func update(delta: float) -> void:
 	counting_timer -= delta
 	
-	parent.speed = set_speed*parent.x_movement
 	
 	if counting_timer <= 0 and parent.slideCast.is_colliding() == false:
 		switch_state.emit(Idle)
+
+func physics_update(delta: float) -> void:
+	parent.speed = set_speed*parent.last_direction
 
 func exit_state() -> void:
 	parent.standard_collider_enabled(true)

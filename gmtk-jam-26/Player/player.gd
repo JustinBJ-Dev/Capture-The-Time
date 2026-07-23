@@ -2,6 +2,7 @@ class_name  Player extends CharacterBody2D
 
 @export_group("Initial Properties")
 @export var facing_right: bool = true
+@export var sprite: AnimatedSprite2D
 
 @export_group("Movement")
 
@@ -14,6 +15,8 @@ class_name  Player extends CharacterBody2D
 var coyote_time_counter: float
 var coyote_jumper: bool
 
+@export var ledgeCast: RayCast2D
+
 @export_subgroup("Running")
 @export var speed: float
 
@@ -21,8 +24,16 @@ var coyote_jumper: bool
 @export var slideCast: RayCast2D
 var is_sliding: bool = false
 
+@export_subgroup("Buffers")
+@export var jump_buffer_time: float
+var jump_counter_counter: float
+@export var slide_buffer_time: float
+var slide_buffer_counter: float
+
+
 @export_group("")
 var x_movement
+var last_direction
 var enable_horizantal_movement: bool
 
 func _ready():
@@ -32,15 +43,39 @@ func _ready():
 		x_movement = -1
 
 func _physics_process(delta):
+	
 	if enable_horizantal_movement == true:
 		hori_movement(delta)
 	
 	update_coyote_time(delta)
-		
-	 
+	update_jump_buffer(delta)
+	update_slide_buffer(delta)
+	update_direction() 
+	update_flip()
 	handle_gravity(delta)
 	
 	move_and_slide()
+
+func update_direction() -> void:
+	if x_movement == 0:
+		return
+	
+	if last_direction != x_movement:
+		last_direction = x_movement
+	else:
+		return
+	pass
+
+func update_flip() -> void:
+	if last_direction == 1:
+		sprite.flip_h = false
+		ledgeCast.target_position.x = 17.0
+	elif  last_direction == -1:
+		sprite.flip_h = true
+		ledgeCast.target_position.x = -17.0
+	else:
+		return
+	pass
 
 func update_coyote_time(delta: float) -> void:
 	if is_on_floor():
@@ -52,6 +87,21 @@ func update_coyote_time(delta: float) -> void:
 		coyote_jumper = false
 	else:
 		coyote_jumper = true
+
+func update_jump_buffer(delta: float) -> void:
+	if Input.is_action_just_pressed("Jump"):
+		jump_counter_counter = jump_buffer_time
+	#print(jump_counter_counter)
+	if jump_counter_counter > 0:
+		jump_counter_counter -= delta
+	pass
+
+func update_slide_buffer(delta: float) -> void:
+	if Input.is_action_just_pressed("Slide"):
+		slide_buffer_counter = slide_buffer_time
+	
+	if slide_buffer_counter > 0:
+		slide_buffer_counter -= delta
 
 func play_animation(name: StringName) -> void:
 	get_node("AnimatedSprite2D").play(name)

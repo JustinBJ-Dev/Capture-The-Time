@@ -44,25 +44,29 @@ height = 16.0
 radius = 4.0
 height = 8.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("slideCast")]
+[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "ledgeCast", "slideCast")]
 collision_mask = 2
 script = ExtResource("1_onrkg")
+sprite = NodePath("AnimatedSprite2D")
 gravity = 500
 jump_force = -250
 coyote_time = 0.1
+ledgeCast = NodePath("LedgeCast")
 slideCast = NodePath("SlideCast")
+jump_buffer_time = 0.25
+slide_buffer_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
 scale = Vector2(1, 2)
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"Slide"
+animation = &"Idle"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
+visible = false
 position = Vector2(0, 7)
 shape = SubResource("CapsuleShape2D_i3pqv")
 
 [node name="Sliding" type="CollisionShape2D" parent="." unique_id=648379243]
-visible = false
 position = Vector2(0, 12)
 shape = SubResource("CapsuleShape2D_p7o00")
 
@@ -97,6 +101,7 @@ Run_State = NodePath("../Running")
 jump_force = -265
 air_speed = 15000.0
 air_resist = 0.5
+short_hop_time = 0.2
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
@@ -111,4 +116,9 @@ metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
 position = Vector2(0, 7)
 target_position = Vector2(0, -10)
+collision_mask = 2
+
+[node name="LedgeCast" type="RayCast2D" parent="." unique_id=933423081]
+position = Vector2(0, 12)
+target_position = Vector2(17, 0)
 collision_mask = 2
