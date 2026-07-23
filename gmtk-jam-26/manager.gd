@@ -12,9 +12,14 @@ var flag_count : int = 0
 @export_group("Penalty Timer")
 var penTimer: float = 0
 @export var pen_1: float = 5
+@export var pen_1_amt: float = 0.1
 @export var pen_2: float = 10
+@export var pen_2_amt: float = 0.3
+
+
 
 func _ready():
+	start_counting()
 	for i in get_children():
 		if i is Coin:
 			i.Coin_Collected.connect(Coin_Manager.coins_collected)
@@ -29,6 +34,9 @@ func _ready():
 	LevelTimer.timeout.connect(_change_scene)
 	pass # Replace with function body.
 
+func start_counting() -> void:
+	print("ITS A COMIN")
+	Score_Tracker.start_tracking()
 
 func _process(delta):
 	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
@@ -44,9 +52,9 @@ func add_time(time : float) -> void:
 
 func penalties() -> void:
 	if penTimer > pen_1:
-		Score_Tracker.penalize(0.3)
+		Score_Tracker.penalize(pen_1_amt)
 	if  penTimer > pen_2:
-		Score_Tracker.penalize(0.5)
+		Score_Tracker.penalize(pen_2_amt)
 	pass
 
 func _time_penalty() -> void:
@@ -60,5 +68,6 @@ func _on_flag_collected():
 
 func _change_scene() -> void:
 	penalties()
+	Score_Tracker.stop_tracking()
 	Scene_Loader.load_scene(NextScene)
 	pass

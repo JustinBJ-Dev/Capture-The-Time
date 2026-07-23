@@ -14,8 +14,8 @@ func _process(delta):
 	pass
 
 func start_game():
-	Scene_Loader.load_scene(First_Level)
-	Score_Tracker.start_tracking()
+	Scene_Loader.load_scene(Scene_Loader.First_Level)
+	Score_Tracker.reset()
 
 func _on_button_pressed():
 	click = true

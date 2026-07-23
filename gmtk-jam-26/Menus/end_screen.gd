@@ -30,11 +30,12 @@ func _ready():
 	Score_Tracker.stop_tracking()
 	scoring_logic()
 	display_seconds_took()
+	display_tokens_collected()
 	
 	pass # Replace with function body.
 
 func display_tokens_collected() -> void:
-	TokensLabel.text = str(Score_Tracker.coinsCollects) + "/" + str(Score_Tracker.totalCoins)
+	TokensLabel.text = str(Score_Tracker.coinsCollects).pad_decimals(0) + "/" + str(Score_Tracker.totalCoins).pad_decimals(0)
 	pass
 
 func display_seconds_took() -> void:
@@ -57,6 +58,12 @@ func scoring_logic() -> void:
 	else:
 		F_texture.visible = true
 
+func start_game():
+	Scene_Loader.load_scene(Scene_Loader.First_Level)
+	Score_Tracker.start_tracking()
+	Score_Tracker.reset()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if Input.is_action_just_pressed("Jump"):
+		start_game()
 	pass

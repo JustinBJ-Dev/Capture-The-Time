@@ -9,6 +9,8 @@ var scene_path: String
 var progress: Array = []
 var use_sub_threads: bool = true
 
+var First_Level: String = "uid://cc5d6yd3y15g"
+
 func _ready() -> void:
 	set_process(false)
 
@@ -40,3 +42,4 @@ func _process(_delta) -> void:
 			loaded_resource = ResourceLoader.load_threaded_get(scene_path)
 			get_tree().change_scene_to_packed(loaded_resource)
 			load_finished.emit()
+			print("IM GOIN")

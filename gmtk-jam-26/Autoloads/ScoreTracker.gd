@@ -13,14 +13,23 @@ func _ready():
 func _process(delta):
 	time_took += delta
 
+func reset() -> void:
+	totalCoins = 0
+	coinsCollects = 0
+	time_took = 0
+	time_penalty = 0
+	CoinScore = 0
+
 func start_tracking():
 	set_process(true)
 
 func stop_tracking():
 	CoinScore = coinsCollects / totalCoins
+	if coinsCollects == totalCoins:
+		CoinScore += 0.1
 	set_process(false)
 
 func penalize(amount : float) -> void:
 	time_penalty += amount
-	print(amount)
+	#print(amount)
 	pass
