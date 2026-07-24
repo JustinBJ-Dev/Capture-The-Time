@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_rwpw5"]
 [ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_nispo"]
 [ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_sxshs"]
+[ext_resource type="PackedScene" uid="uid://fm1tcemd3scj" path="res://Player/player.tscn" id="7_nispo"]
+[ext_resource type="PackedScene" uid="uid://7d3ri47s1a2r" path="res://Enitities/flag.tscn" id="8_jdeie"]
+[ext_resource type="PackedScene" uid="uid://cccqmv2pchko3" path="res://Enitities/coin.tscn" id="9_ti1cr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bj1a"]
 texture = ExtResource("3_sxshs")
@@ -16,11 +19,11 @@ texture = ExtResource("3_sxshs")
 3:1/0 = 0
 3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, 4, -4, 8, 0, 8, 8, -8, 8, -8, -8)
 5:1/0 = 0
-5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 0, -8, 8, -8, 8, 0, 8, 8, -8, 8)
 6:1/0 = 0
-6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0, -8, 8, -8, 8, 0, 8, 8, -8, 8)
 7:1/0 = 0
-7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0, -8, 4, -4, 8, 0, 8, 8, -8, 8)
 1:2/0 = 0
 1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:2/0 = 0
@@ -59,3 +62,9 @@ tile_set = SubResource("TileSet_c2jle")
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_nispo")]
 
 [node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_sxshs")]
+
+[node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_nispo")]
+
+[node name="Coin" parent="." unique_id=918545587 instance=ExtResource("9_ti1cr")]
+
+[node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("8_jdeie")]

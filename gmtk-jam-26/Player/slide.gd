@@ -7,12 +7,17 @@ extends State
 var counting_timer: float
 
 @export var set_speed: float = 200000
+var true_speed: float
+var flip: bool = false
 
 func enter_state() -> void:
 	counting_timer = timer
 	parent.enable_horizantal_movement = true
 	parent.standard_collider_enabled(false)
-	parent.play_animation("Slide")
+	parent.play_animation("NewSlide")
+	
+	true_speed = set_speed
+	flip = false
 	
 	counting_timer = timer
 
@@ -24,7 +29,17 @@ func update(delta: float) -> void:
 		switch_state.emit(Idle)
 
 func physics_update(delta: float) -> void:
-	parent.speed = set_speed*parent.last_direction
+	flip_dir()
+	parent.speed = true_speed*parent.last_direction
+
+func flip_dir() -> void:
+	if parent.ledgeCast.is_colliding() == true && flip == false && parent.slideCast.is_colliding() == true:
+		print(true_speed)
+		true_speed *= -1
+		flip = true
+		print(true_speed)
+	pass
+
 
 func exit_state() -> void:
 	parent.standard_collider_enabled(true)

@@ -2,23 +2,61 @@
 
 [ext_resource type="Script" uid="uid://b53dk0kbml848" path="res://Player/player.gd" id="1_onrkg"]
 [ext_resource type="Texture2D" uid="uid://bvaqyraw4v7v1" path="res://Placeholder assets/Tiles/Transparent/tile_0261.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://bllr0ms747ady" path="res://Player/art/player v1.png" id="3_00tjw"]
 [ext_resource type="Script" uid="uid://qvxwhy41gdev" path="res://StateMachine/StateMachine.gd" id="3_hqtel"]
 [ext_resource type="Texture2D" uid="uid://bhtymbsphb8xe" path="res://Placeholder assets/Tiles/Transparent/tile_0246.png" id="3_od3ui"]
 [ext_resource type="Script" uid="uid://bahprdkmdaifi" path="res://Player/idle.gd" id="4_k53q1"]
+[ext_resource type="Texture2D" uid="uid://smxvwyrepogs" path="res://Player/art/player v1 sheet.png" id="4_x3vf3"]
 [ext_resource type="Script" uid="uid://chyokb3jlb824" path="res://Player/running.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://bw383gk6wcdoe" path="res://Player/jump.gd" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://4ytweo3vm1tl" path="res://Player/slide.gd" id="7_vtle1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5htga"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(128, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hqtel"]
 atlas = ExtResource("2_i3pqv")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3vf3"]
+atlas = ExtResource("3_00tjw")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apopc"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p5o4e"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gu6f8"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkpta"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(64, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_00tjw"]
 atlas = ExtResource("3_od3ui")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_lfmf2"]
+atlas = ExtResource("4_x3vf3")
+region = Rect2(96, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_p7o00"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5htga")
+}],
+"loop": 1,
+"name": &"Down",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hqtel")
@@ -29,10 +67,48 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_x3vf3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apopc")
+}],
+"loop": 1,
+"name": &"NewIdle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p5o4e")
+}],
+"loop": 1,
+"name": &"NewSlide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gu6f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkpta")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_00tjw")
 }],
 "loop": 1,
 "name": &"Slide",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lfmf2")
+}],
+"loop": 1,
+"name": &"Up",
 "speed": 5.0
 }]
 
@@ -57,17 +133,15 @@ jump_buffer_time = 0.25
 slide_buffer_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
-scale = Vector2(1, 2)
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"Idle"
+animation = &"Down"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
-position = Vector2(0, 5)
+position = Vector2(-2, 1)
 shape = SubResource("CapsuleShape2D_i3pqv")
 
 [node name="Sliding" type="CollisionShape2D" parent="." unique_id=648379243]
-visible = false
-position = Vector2(0, 12)
+position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_p7o00")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
@@ -114,11 +188,11 @@ parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
-position = Vector2(0, 7)
-target_position = Vector2(0, -10)
+position = Vector2(0, 1)
+target_position = Vector2(0, -15)
 collision_mask = 2
 
 [node name="LedgeCast" type="RayCast2D" parent="." unique_id=933423081]
-position = Vector2(0, 12)
+position = Vector2(0, 5)
 target_position = Vector2(17, 0)
 collision_mask = 2

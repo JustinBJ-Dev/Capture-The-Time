@@ -7,7 +7,7 @@ extends State
 @export var decceleration: float
 
 func enter_state() -> void:
-	parent.play_animation("Idle")
+	parent.play_animation("NewIdle")
 	
 	pass
 

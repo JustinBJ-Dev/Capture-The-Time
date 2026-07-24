@@ -69,5 +69,9 @@ func _on_flag_collected():
 func _change_scene() -> void:
 	penalties()
 	Score_Tracker.stop_tracking()
-	Scene_Loader.load_scene(NextScene)
-	pass
+	if NextScene != "FILL ME":
+		Scene_Loader.load_scene(NextScene)
+	else:
+		NextScene = "uid://b1mac1avpaf4"
+		Scene_Loader.load_scene(NextScene)
+		pass

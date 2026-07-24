@@ -13,6 +13,7 @@ var starting_speed: int
 func enter_state() -> void:
 	starting_speed = parent.speed
 	parent.enable_horizantal_movement = true
+	parent.play_animation("Run")
 
 func update(delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)
