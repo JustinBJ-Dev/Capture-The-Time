@@ -225,3 +225,4 @@ shape = SubResource("CircleShape2D_pj23d")
 gizmo_extents = 1000.0
 
 [connection signal="area_entered" from="HurtBox" to="." method="death"]
+[connection signal="body_entered" from="HurtBox" to="." method="death"]

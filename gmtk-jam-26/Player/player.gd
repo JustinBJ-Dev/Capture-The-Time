@@ -141,6 +141,6 @@ func handle_gravity(delta: float) -> void:
 		velocity.y = max_fall_speed
 	pass
 
-func death(object: Area2D) -> void:
+func death(body: Node2D ) -> void:
 	self.global_position = respawn_coordnates
 	pass

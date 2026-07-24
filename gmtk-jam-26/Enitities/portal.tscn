@@ -1,20 +1,32 @@
 [gd_scene format=3 uid="uid://d0got6gn724x2"]
 
 [ext_resource type="Script" uid="uid://b2idfdbvrcc4i" path="res://Enitities/portal.gd" id="1_2i4r5"]
-[ext_resource type="Texture2D" uid="uid://17jx7g3xert3" path="res://Placeholder assets/Tilemap/monochrome_tilemap_transparent_packed.png" id="1_yv0ak"]
+[ext_resource type="Texture2D" uid="uid://36it65al2v67" path="res://Custom Asset/Block-0.png" id="2_2i4r5"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2i4r5"]
-atlas = ExtResource("1_yv0ak")
-region = Rect2(48, 0, 16, 32)
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6888"]
+atlas = ExtResource("2_2i4r5")
+region = Rect2(304, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ufhs"]
+atlas = ExtResource("2_2i4r5")
+region = Rect2(320, 32, 16, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wew43"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2i4r5")
+"texture": SubResource("AtlasTexture_p6888")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ufhs")
+}],
+"loop": 1,
+"name": &"open",
 "speed": 5.0
 }]
 
@@ -27,6 +39,7 @@ script = ExtResource("1_2i4r5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=301043545]
 sprite_frames = SubResource("SpriteFrames_wew43")
+animation = &"closed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557708086]
 shape = SubResource("CapsuleShape2D_p7o00")

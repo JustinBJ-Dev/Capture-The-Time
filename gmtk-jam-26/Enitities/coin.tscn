@@ -1,15 +1,22 @@
 [gd_scene format=3 uid="uid://cccqmv2pchko3"]
 
 [ext_resource type="Script" uid="uid://it4o08dmg65k" path="res://Enitities/coin.gd" id="1_74yud"]
-[ext_resource type="Texture2D" uid="uid://17jx7g3xert3" path="res://Placeholder assets/Tilemap/monochrome_tilemap_transparent_packed.png" id="2_l47we"]
+[ext_resource type="Texture2D" uid="uid://36it65al2v67" path="res://Custom Asset/Block-0.png" id="2_74yud"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l47we"]
+atlas = ExtResource("2_74yud")
+region = Rect2(256, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sh0yh"]
-atlas = ExtResource("2_l47we")
-region = Rect2(32, 0, 16, 16)
+atlas = ExtResource("2_74yud")
+region = Rect2(272, 48, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_p7o00"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l47we")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_sh0yh")
 }],
@@ -27,6 +34,7 @@ script = ExtResource("1_74yud")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1844494009]
 sprite_frames = SubResource("SpriteFrames_p7o00")
+frame_progress = 0.01945074
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1955916956]
 shape = SubResource("CircleShape2D_p7o00")
