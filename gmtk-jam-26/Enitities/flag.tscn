@@ -35,6 +35,8 @@ animations = [{
 }]
 
 [node name="Flag" type="Area2D" unique_id=1634771857 node_paths=PackedStringArray("sprite", "collision")]
+light_mask = 2
+visibility_layer = 2
 collision_layer = 4
 script = ExtResource("1_60s0a")
 sprite = NodePath("AnimatedSprite2D")
@@ -44,6 +46,8 @@ collision = NodePath("CollisionShape2D")
 shape = SubResource("RectangleShape2D_8lq66")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=767095057]
+light_mask = 2
+visibility_layer = 2
 sprite_frames = SubResource("SpriteFrames_p7o00")
 animation = &"collected"
 

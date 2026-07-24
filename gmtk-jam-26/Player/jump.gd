@@ -2,6 +2,7 @@ extends State
 
 @export var idle: State
 @export var Run_State: State
+@export var slide: State
 
 
 @export_group("Jump")
@@ -49,8 +50,11 @@ func physics_update(delta: float) -> void:
 	handle_short_hop(delta)
 	#handle_ledge_hopping()
 	
-	if parent.is_on_floor() and timer <= 0:
+	if parent.is_on_floor() and timer <= 0 and parent.slide_buffer_counter > 0:
+		switch_state.emit(slide)
+	elif parent.is_on_floor() and timer <= 0:
 		switch_state.emit(idle)
+	
 
 
 func handle_short_hop(delta: float) -> void:

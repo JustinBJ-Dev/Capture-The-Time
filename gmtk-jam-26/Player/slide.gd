@@ -1,6 +1,7 @@
 extends State
 
 @export var Idle: State
+@export var Jump: State
 
 @export_group("Slide")
 @export var timer: float = 2.0
@@ -26,8 +27,10 @@ func enter_state() -> void:
 func update(delta: float) -> void:
 	counting_timer -= delta
 	
-	
-	if counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false:
+	if counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false and parent.jump_counter_counter > 0 and parent.coyote_time_counter > 0:
+		#print("2")
+		switch_state.emit(Jump)
+	elif counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false:
 		#print("2")
 		switch_state.emit(Idle)
 

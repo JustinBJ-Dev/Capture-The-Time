@@ -22,10 +22,13 @@ script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
+A_Target_Score = 0.95
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
+B_Target_Score = 0.85
 B_texture = NodePath("VBoxContainer2/VBoxContainer/Letter B")
 C_texture = NodePath("VBoxContainer2/VBoxContainer/Letter C")
 D_texture = NodePath("VBoxContainer2/VBoxContainer/Letter D")
+F_Target_Score = 0.4
 F_texture = NodePath("VBoxContainer2/VBoxContainer/Letter F")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1875093442]

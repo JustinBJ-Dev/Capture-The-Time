@@ -41,7 +41,7 @@ texture = ExtResource("3_gn367")
 physics_layer_0/collision_layer = 2
 sources/0 = SubResource("TileSetAtlasSource_3bj1a")
 
-[node name="Manager" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
+[node name="Level 1" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_uo8oc")
 NextScene = &"res://Levels/Level 2.tscn"
 LevelTimer = NodePath("Level Timer")

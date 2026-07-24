@@ -28,7 +28,7 @@ func start_tracking():
 func stop_tracking():
 	CoinScore = coinsCollects / totalCoins
 	if coinsCollects == totalCoins:
-		CoinScore += 0.1
+		CoinScore += 0.05
 	set_process(false)
 
 func penalize(amount : float) -> void:

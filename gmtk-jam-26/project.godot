@@ -25,8 +25,8 @@ Audio="*uid://dovvljec86aga"
 
 window/size/viewport_width=480
 window/size/viewport_height=270
-window/size/window_width_override=1920
-window/size/window_height_override=1080
+window/size/window_width_override=1440
+window/size/window_height_override=810
 window/stretch/mode="canvas_items"
 
 [input]
@@ -79,6 +79,8 @@ Slide={
 
 [layer_names]
 
+2d_render/layer_1="Player"
+2d_render/layer_2="Everything else"
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Ground"
 2d_physics/layer_3="Collect"
