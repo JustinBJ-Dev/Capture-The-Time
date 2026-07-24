@@ -120,11 +120,15 @@ height = 22.0
 radius = 4.0
 height = 8.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "ledgeCast", "slideCast", "slideCast_Right")]
+[sub_resource type="CircleShape2D" id="CircleShape2D_pj23d"]
+radius = 4.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "respawn_point", "ledgeCast", "slideCast", "slideCast_Right")]
 z_index = 1
 collision_mask = 6
 script = ExtResource("1_onrkg")
 sprite = NodePath("AnimatedSprite2D")
+respawn_point = NodePath("RespawnPoint")
 gravity = 500
 jump_force = -250
 coyote_time = 0.1
@@ -136,8 +140,7 @@ slide_buffer_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"NewSlide"
-frame_progress = 0.14619012
+animation = &"Down"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
 position = Vector2(-2, 1)
@@ -209,3 +212,14 @@ target_position = Vector2(20, 0)
 collision_mask = 2
 hit_from_inside = true
 collide_with_areas = true
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=1163375579]
+collision_layer = 8
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=2110696849]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_pj23d")
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
+gizmo_extents = 1000.0

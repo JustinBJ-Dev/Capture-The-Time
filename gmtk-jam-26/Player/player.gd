@@ -3,6 +3,8 @@ class_name  Player extends CharacterBody2D
 @export_group("Initial Properties")
 @export var facing_right: bool = true
 @export var sprite: AnimatedSprite2D
+@export var respawn_point : Marker2D
+var respawn_coordnates: Vector2
 
 @export_group("Movement")
 
@@ -42,6 +44,10 @@ func _ready():
 		x_movement = 1
 	else :
 		x_movement = -1
+	set_respawn()
+
+func set_respawn() -> void:
+	respawn_coordnates = respawn_point.global_position
 
 func _physics_process(delta):
 	
@@ -133,4 +139,8 @@ func handle_gravity(delta: float) -> void:
 	
 	if velocity.y > max_fall_speed:
 		velocity.y = max_fall_speed
+	pass
+
+func death(object: Area2D) -> void:
+	self.global_position = respawn_coordnates
 	pass

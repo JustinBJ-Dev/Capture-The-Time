@@ -18,4 +18,5 @@ func _on_body_entered(body):
 	if Enabled == true:
 		Audio.play_sound("Complete")
 		LevelFinished.emit()
+		queue_free()
 	pass # Replace with function body.

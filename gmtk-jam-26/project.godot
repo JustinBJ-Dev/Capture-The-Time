@@ -84,6 +84,8 @@ Slide={
 2d_physics/layer_1="Player"
 2d_physics/layer_2="Ground"
 2d_physics/layer_3="Collect"
+2d_physics/layer_4="HurtBox"
+2d_physics/layer_5="Hitbox"
 
 [physics]
 

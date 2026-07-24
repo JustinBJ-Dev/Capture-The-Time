@@ -53,7 +53,7 @@ func scoring_logic() -> void:
 		B_texture.visible = true
 	elif score >= C_Target_Score:
 		C_texture.visible = true
-	elif score > D_Target_Score:
+	elif score > D_Target_Score or Score_Tracker.CoinScore > 0.45:
 		D_texture.visible = true
 	else:
 		F_texture.visible = true
