@@ -12,9 +12,9 @@ var flag_count : int = 0
 @export_group("Penalty Timer")
 var penTimer: float = 0
 @export var pen_1: float = 5
-@export var pen_1_amt: float = 0.02
+@export var pen_1_amt: float = 0.04
 @export var pen_2: float = 10
-@export var pen_2_amt: float = 0.05
+@export var pen_2_amt: float = 0.04
 
 
 
@@ -35,7 +35,7 @@ func _ready():
 	pass # Replace with function body.
 
 func start_counting() -> void:
-	print("ITS A COMIN")
+	#print("ITS A COMIN")
 	Score_Tracker.start_tracking()
 
 func _process(delta):

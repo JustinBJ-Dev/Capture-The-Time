@@ -31,6 +31,8 @@ func enter_state() -> void:
 	short_hop = false
 	timer = 0.5
 	parent.velocity.y = jump_force
+	
+	Audio.play_sound("Jump")
 
 func physics_update(delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)

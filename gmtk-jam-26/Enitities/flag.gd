@@ -23,5 +23,6 @@ func _on_body_entered(body):
 	sprite.play("collected")
 	if can_collect == true:
 		collected.emit()
+		Audio.play_sound("Flag")
 		can_collect = false
 	pass # Replace with function body.

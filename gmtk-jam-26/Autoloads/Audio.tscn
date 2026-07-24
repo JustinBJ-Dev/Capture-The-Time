@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dovvljec86aga"]
+
+[ext_resource type="Script" uid="uid://c5wpv6l4swcer" path="res://Autoloads/audio.gd" id="1_alfnc"]
+[ext_resource type="AudioStream" uid="uid://b1pfhunsyeyib" path="res://Sounds/jump.wav" id="1_b6mr6"]
+[ext_resource type="AudioStream" uid="uid://dg8vqg5r5p2os" path="res://Sounds/blipSelect.wav" id="2_alfnc"]
+[ext_resource type="AudioStream" uid="uid://dxfdd2bjnv716" path="res://Sounds/Slide.wav" id="3_6hnxv"]
+[ext_resource type="AudioStream" uid="uid://c14ewf1ts23k7" path="res://Sounds/pickupCoin.wav" id="4_ea13f"]
+[ext_resource type="AudioStream" uid="uid://ovl5xim722yr" path="res://Sounds/powerUp.wav" id="5_cnv5u"]
+[ext_resource type="AudioStream" uid="uid://5cpbbjrsc0fw" path="res://Sounds/completeLevel.wav" id="6_xk7bj"]
+
+[node name="Audio" type="Node" unique_id=2067950853]
+script = ExtResource("1_alfnc")
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1290551094]
+stream = ExtResource("1_b6mr6")
+
+[node name="Land" type="AudioStreamPlayer" parent="." unique_id=459352008]
+stream = ExtResource("2_alfnc")
+
+[node name="Slide" type="AudioStreamPlayer" parent="." unique_id=1860142301]
+stream = ExtResource("3_6hnxv")
+
+[node name="Coin" type="AudioStreamPlayer" parent="." unique_id=538951534]
+stream = ExtResource("4_ea13f")
+
+[node name="Flag" type="AudioStreamPlayer" parent="." unique_id=133790890]
+stream = ExtResource("5_cnv5u")
+
+[node name="Complete" type="AudioStreamPlayer" parent="." unique_id=1539964232]
+stream = ExtResource("6_xk7bj")

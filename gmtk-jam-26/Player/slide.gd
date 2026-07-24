@@ -16,6 +16,8 @@ func enter_state() -> void:
 	parent.standard_collider_enabled(false)
 	parent.play_animation("NewSlide")
 	
+	Audio.play_sound("Slide")
+	
 	true_speed = set_speed
 	flip = false
 	

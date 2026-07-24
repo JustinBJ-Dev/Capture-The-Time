@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Scene_Loader="*uid://b1ugc6ayoiids"
 Score_Tracker="*uid://bfow12hurto2j"
+Audio="*uid://dovvljec86aga"
 
 [display]
 
