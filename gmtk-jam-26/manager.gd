@@ -75,6 +75,7 @@ func _on_flag_collected():
 	penalties()
 	if flag_count == 0:
 		LevelPortal.Enabled = true
+		SFX.play_sound("Door")
 
 func _change_scene() -> void:
 	penalties()

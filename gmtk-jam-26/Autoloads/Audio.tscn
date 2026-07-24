@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://c14ewf1ts23k7" path="res://Sounds/pickupCoin.wav" id="4_ea13f"]
 [ext_resource type="AudioStream" uid="uid://ovl5xim722yr" path="res://Sounds/powerUp.wav" id="5_cnv5u"]
 [ext_resource type="AudioStream" uid="uid://5cpbbjrsc0fw" path="res://Sounds/completeLevel.wav" id="6_xk7bj"]
+[ext_resource type="AudioStream" uid="uid://bd8g8mw1mhc80" path="res://Sounds/Open.wav" id="8_6hnxv"]
 
 [node name="Audio" type="Node" unique_id=2067950853]
 script = ExtResource("1_alfnc")
@@ -28,3 +29,6 @@ stream = ExtResource("5_cnv5u")
 
 [node name="Complete" type="AudioStreamPlayer" parent="." unique_id=1539964232]
 stream = ExtResource("6_xk7bj")
+
+[node name="Door" type="AudioStreamPlayer" parent="." unique_id=1561990825]
+stream = ExtResource("8_6hnxv")
