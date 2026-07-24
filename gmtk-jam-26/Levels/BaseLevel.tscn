@@ -62,6 +62,7 @@ tile_set = SubResource("TileSet_c2jle")
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_nispo")]
 
 [node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_sxshs")]
+wait_time = 10.0
 
 [node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_nispo")]
 

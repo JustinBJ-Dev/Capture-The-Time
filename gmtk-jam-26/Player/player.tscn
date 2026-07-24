@@ -134,7 +134,8 @@ slide_buffer_time = 0.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"Down"
+animation = &"NewSlide"
+frame_progress = 0.14619012
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
 position = Vector2(-2, 1)
@@ -188,8 +189,8 @@ parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
-position = Vector2(0, 1)
-target_position = Vector2(0, -15)
+position = Vector2(-8, 5)
+target_position = Vector2(0, -20)
 collision_mask = 2
 
 [node name="LedgeCast" type="RayCast2D" parent="." unique_id=933423081]

@@ -70,9 +70,11 @@ func update_flip() -> void:
 	if last_direction == 1:
 		sprite.flip_h = false
 		ledgeCast.target_position.x = 17.0
+		slideCast.position.x = -8
 	elif  last_direction == -1:
 		sprite.flip_h = true
 		ledgeCast.target_position.x = -17.0
+		slideCast.position.x = 8
 	else:
 		return
 	pass

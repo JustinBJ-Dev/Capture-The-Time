@@ -1,0 +1,73 @@
+[gd_scene format=4 uid="uid://d060csdxyqjsm"]
+
+[ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_xagau"]
+[ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_ytgun"]
+[ext_resource type="Texture2D" uid="uid://36it65al2v67" path="res://Custom Asset/Block-0.png" id="3_rpnhq"]
+[ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_hu0ol"]
+[ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_m47b0"]
+[ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_x7gsr"]
+[ext_resource type="PackedScene" uid="uid://fm1tcemd3scj" path="res://Player/player.tscn" id="7_uk1uv"]
+[ext_resource type="PackedScene" uid="uid://7d3ri47s1a2r" path="res://Enitities/flag.tscn" id="9_vybpl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3bj1a"]
+texture = ExtResource("3_rpnhq")
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 0, -8, 8, -8, 8, 8, -8, 8, -8, 0)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -8, 4, -4, 8, 0, 8, 8, -8, 8, -8, -8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 0, -8, 8, -8, 8, 0, 8, 8, -8, 8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0, -8, 8, -8, 8, 0, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 0, -8, 4, -4, 8, 0, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, 0, 8, -4, 4, -8, 0)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 0, 4, 4, 0, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_c2jle"]
+physics_layer_0/collision_layer = 2
+sources/0 = SubResource("TileSetAtlasSource_3bj1a")
+
+[node name="level 5" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
+script = ExtResource("1_xagau")
+NextScene = &"uid://brxajhxyopodw"
+LevelTimer = NodePath("Level Timer")
+TimerLabel = NodePath("TimeLabel")
+Coin_Manager = NodePath("CoinManager")
+LevelPortal = NodePath("Portal")
+metadata/_custom_type_script = "uid://byusog4cfrr2b"
+
+[node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
+script = ExtResource("2_ytgun")
+LevelManager = NodePath("..")
+metadata/_custom_type_script = "uid://cqm2fndj3yhay"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1826903072]
+tile_map_data = PackedByteArray("AAD//xAAAAAGAAEAAAAAABAAAAAGAAEAAAABABAAAAAGAAEAAAACABAAAAAGAAEAAAADABAAAAAGAAEAAAAEABAAAAAGAAEAAAAFABAAAAAGAAEAAAAGABAAAAAGAAEAAAAHABAAAAAGAAEAAAAIABAAAAAGAAEAAAAJABAAAAAGAAEAAAAKABAAAAAGAAEAAAALABAAAAAGAAEAAAAMABAAAAAGAAEAAAANABAAAAAGAAEAAAAOABAAAAAGAAEAAAAPABAAAAAGAAEAAAAQABAAAAAGAAEAAAARABAAAAAGAAEAAAASABAAAAAGAAEAAAATABAAAAAGAAEAAAAUABAAAAAGAAEAAAAVABAAAAAGAAEAAAAWABAAAAAGAAEAAAAXABAAAAAGAAEAAAAYABAAAAAGAAEAAAAZABAAAAAGAAEAAAAaABAAAAAGAAEAAAAbABAAAAAGAAEAAAAcABAAAAAGAAEAAAAdABAAAAAGAAEAAAAeABAAAAAGAAEAAAD//xIAAAAGAAEAAAD//xEAAAAGAAEAAAD//w8AAAAGAAEAAAD//w4AAAAGAAEAAAD//w0AAAAGAAEAAAD//wwAAAAGAAEAAAD//wsAAAAGAAEAAAD//woAAAAGAAEAAAD//wkAAAAGAAEAAAD//wgAAAAGAAEAAAD//wcAAAAGAAEAAAD//wYAAAAGAAEAAAD//wUAAAAGAAEAAAD//wQAAAAGAAEAAAD//wMAAAAGAAEAAAD//wIAAAAGAAEAAAD//wEAAAAGAAEAAAD//wAAAAAGAAEAAAD/////AAAGAAEAAAD///7/AAAGAAEAAAAeAP7/AAAGAAEAAAAeAP//AAAGAAEAAAAeAAAAAAAGAAEAAAAeAAEAAAAGAAEAAAAeAAIAAAAGAAEAAAAeAAMAAAAGAAEAAAAeAAQAAAAGAAEAAAAeAAUAAAAGAAEAAAAeAAYAAAAGAAEAAAAeAAcAAAAGAAEAAAAeAAgAAAAGAAEAAAAeAAkAAAAGAAEAAAAeAAoAAAAGAAEAAAAeAAsAAAAGAAEAAAAeAAwAAAAGAAEAAAAeAA0AAAAGAAEAAAAeAA4AAAAGAAEAAAAeAA8AAAAGAAEAAAAeABEAAAAGAAEAAAAeABIAAAAGAAEAAAAeABMAAAAGAAEAAAAIAAAAAAAGAAEAAAAIAAEAAAAGAAEAAAAIAAIAAAAGAAEAAAAIAAMAAAAGAAEAAAAIAAQAAAAGAAEAAAAIAAUAAAAGAAEAAAAIAAYAAAAGAAEAAAAIAAwAAAACAAIAAAAIAA0AAAAGAAEAAAAIAA4AAAAGAAEAAAAJAAAAAAAGAAEAAAAJAAEAAAAGAAEAAAAJAAIAAAAGAAEAAAAJAAMAAAAGAAEAAAAJAAQAAAAGAAEAAAAJAAUAAAAGAAEAAAAJAAYAAAAGAAEAAAAJAAwAAAACAAIAAAAJAA0AAAAGAAEAAAAJAA4AAAAGAAEAAAAKAAAAAAAGAAEAAAAKAAEAAAAGAAEAAAAKAAIAAAAGAAEAAAAKAAMAAAAGAAEAAAAKAAQAAAAGAAEAAAAKAAUAAAAGAAEAAAAKAAYAAAAGAAEAAAAKAAwAAAACAAIAAAAKAA0AAAAGAAEAAAAKAA4AAAAGAAEAAAALAAAAAAAGAAEAAAALAAEAAAAGAAEAAAALAAIAAAAGAAEAAAALAAMAAAAGAAEAAAALAAQAAAAGAAEAAAALAAUAAAAGAAEAAAALAAYAAAAGAAEAAAALAAwAAAACAAIAAAALAA0AAAAGAAEAAAALAA4AAAAGAAEAAAAVAA0AAAAGAAEAAAAVAA4AAAAGAAEAAAAWAA0AAAAGAAEAAAAWAA4AAAAGAAEAAAAXAA0AAAAGAAEAAAAXAA4AAAAGAAEAAAAYAA0AAAAGAAEAAAAUAA0AAAAGAAEAAAAAAAsAAAAGAAEAAAABAAsAAAAGAAEAAAACAAsAAAAGAAEAAAADAAsAAAAGAAEAAAAEAAsAAAAGAAEAAAAMAP//AAACAAIAAAAMAAAAAAACAAIAAAAMAAEAAAACAAIAAAAMAAIAAAACAAIAAAAMAAMAAAACAAIAAAAMAAQAAAACAAIAAAAMAAUAAAACAAIAAAAMAAYAAAACAAIAAAAMAAwAAAACAAIAAAAMAA0AAAACAAIAAAAMAA4AAAACAAIAAAAIAAsAAAACAAIAAAAJAAsAAAACAAIAAAAKAAsAAAACAAIAAAALAAsAAAACAAIAAAAMAAsAAAACAAIAAAA=")
+tile_set = SubResource("TileSet_c2jle")
+
+[node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_hu0ol")]
+
+[node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_m47b0")]
+position = Vector2(16, 160)
+
+[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_x7gsr")]
+wait_time = 10.0
+
+[node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_uk1uv")]
+position = Vector2(16, 240)
+
+[node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("9_vybpl")]
+position = Vector2(464, 240)

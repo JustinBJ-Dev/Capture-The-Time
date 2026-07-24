@@ -9,7 +9,7 @@ var scene_path: String
 var progress: Array = []
 var use_sub_threads: bool = true
 
-var First_Level: String = "uid://cc5d6yd3y15g"
+var First_Level: String = "uid://cy4e5cmkp23vd"
 
 func _ready() -> void:
 	set_process(false)
