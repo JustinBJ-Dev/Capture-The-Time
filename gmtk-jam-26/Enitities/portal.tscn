@@ -5,11 +5,11 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p6888"]
 atlas = ExtResource("2_2i4r5")
-region = Rect2(304, 32, 16, 32)
+region = Rect2(320, 32, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6ufhs"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i4r5"]
 atlas = ExtResource("2_2i4r5")
-region = Rect2(320, 32, 16, 32)
+region = Rect2(352, 32, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_wew43"]
 animations = [{
@@ -23,7 +23,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6ufhs")
+"texture": SubResource("AtlasTexture_2i4r5")
 }],
 "loop": 1,
 "name": &"open",
@@ -31,17 +31,20 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7o00"]
+radius = 13.0
 height = 32.0
 
-[node name="Portal" type="Area2D" unique_id=555292012]
+[node name="Portal" type="Area2D" unique_id=555292012 node_paths=PackedStringArray("anim")]
 collision_layer = 4
 script = ExtResource("1_2i4r5")
+anim = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=301043545]
 sprite_frames = SubResource("SpriteFrames_wew43")
 animation = &"closed"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=557708086]
+position = Vector2(-3, 0)
 shape = SubResource("CapsuleShape2D_p7o00")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

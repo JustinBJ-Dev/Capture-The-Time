@@ -1,9 +1,11 @@
 class_name Coin extends Area2D
 
 signal Coin_Collected
-
+@export var anim : AnimatedSprite2D
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	anim.play("default")
+	
 	pass # Replace with function body.
 
 

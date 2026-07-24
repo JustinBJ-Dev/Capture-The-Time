@@ -28,13 +28,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_p7o00"]
 radius = 16.0
 
-[node name="Coin" type="Area2D" unique_id=918545587]
+[node name="Coin" type="Area2D" unique_id=918545587 node_paths=PackedStringArray("anim")]
 collision_layer = 4
 script = ExtResource("1_74yud")
+anim = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1844494009]
 sprite_frames = SubResource("SpriteFrames_p7o00")
-frame_progress = 0.01945074
+frame_progress = 0.072363466
+speed_scale = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1955916956]
 shape = SubResource("CircleShape2D_p7o00")

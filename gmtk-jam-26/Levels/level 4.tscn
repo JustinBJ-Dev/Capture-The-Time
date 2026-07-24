@@ -66,7 +66,7 @@ tile_set = SubResource("TileSet_c2jle")
 [node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_ku8fe")]
 
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_d3hl5")]
-position = Vector2(8, 144)
+position = Vector2(24, 144)
 
 [node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_kevka")]
 wait_time = 10.0

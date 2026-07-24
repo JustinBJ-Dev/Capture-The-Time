@@ -14,7 +14,7 @@ tile_map_data = PackedByteArray("AAAAABAAAAACAAEAAAABABAAAAACAAEAAAACABAAAAACAAE
 tile_set = ExtResource("2_rnwwm")
 
 [node name="Portal" parent="." index="3" unique_id=555292012]
-position = Vector2(16, 160)
+position = Vector2(24, 160)
 
 [node name="Player" parent="." index="5" unique_id=1544653373]
 position = Vector2(16, 240)
