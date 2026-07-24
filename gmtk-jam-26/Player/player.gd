@@ -144,5 +144,5 @@ func handle_gravity(delta: float) -> void:
 
 func death(body: Node2D ) -> void:
 	self.global_position = respawn_coordnates
-	Score_Tracker.penalize(0.01)
+	Score_Tracker.CoinScore -= 0.01
 	pass
