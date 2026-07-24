@@ -28,18 +28,27 @@ func update(delta: float) -> void:
 	
 	
 	if counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false:
+		#print("2")
 		switch_state.emit(Idle)
 
 func physics_update(delta: float) -> void:
-	flip_dir()
+	
 	parent.speed = true_speed*parent.last_direction
+	flip_dir()
 
 func flip_dir() -> void:
-	if parent.ledgeCast.is_colliding() == true && flip == false && parent.slideCast.is_colliding() == true && parent.slideCast_Right.is_colliding() == true:
-		print(true_speed)
+	if (parent.ledgeCast.is_colliding() == true && flip == false) && (parent.slideCast.is_colliding() == true and parent.slideCast_Right.is_colliding() == true):
+		#print("1")
 		true_speed *= -1
 		flip = true
-		print(true_speed)
+	elif parent.ledgeCast.is_colliding() == true && flip == false && parent.is_on_wall():
+		#print("4")
+		true_speed *= -1
+		flip = true
+	elif parent.ledgeCast.is_colliding() == true && flip == false && (parent.slideCast.is_colliding() == true or parent.slideCast_Right.is_colliding() == true) :
+		parent.slide_buffer_counter = 0
+		switch_state.emit(Idle)
+		#print("3")
 	pass
 
 

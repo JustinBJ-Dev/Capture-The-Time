@@ -48,8 +48,10 @@ LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
+pen_1 = 13.0
 pen_1_amt = 0.05
-pen_2_amt = 0.5
+pen_2 = 13.0
+pen_2_amt = 0.1
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
 
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
@@ -72,7 +74,7 @@ position = Vector2(16, 176)
 position = Vector2(24, 241)
 
 [node name="Coin" parent="." unique_id=918545587 instance=ExtResource("3_wvewk")]
-position = Vector2(464, 152)
+position = Vector2(192, 240)
 
 [node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("4_xtg75")]
 position = Vector2(464, 216)

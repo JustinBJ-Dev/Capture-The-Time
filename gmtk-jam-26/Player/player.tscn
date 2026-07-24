@@ -190,16 +190,19 @@ parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
-position = Vector2(-8, 5)
-target_position = Vector2(0, -20)
+position = Vector2(-8, 0)
+target_position = Vector2(0, -15)
 collision_mask = 2
+hit_from_inside = true
 
 [node name="SlideCastRight" type="RayCast2D" parent="." unique_id=630613366]
-position = Vector2(8, 5)
-target_position = Vector2(0, -20)
+position = Vector2(8, 0)
+target_position = Vector2(0, -15)
 collision_mask = 2
+hit_from_inside = true
 
 [node name="LedgeCast" type="RayCast2D" parent="." unique_id=933423081]
-position = Vector2(0, 5)
-target_position = Vector2(17, 0)
+target_position = Vector2(20, 0)
 collision_mask = 2
+hit_from_inside = true
+collide_with_areas = true

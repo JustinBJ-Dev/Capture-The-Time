@@ -43,9 +43,9 @@ func display_seconds_took() -> void:
 	pass
 
 func scoring_logic() -> void:
-	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty
+	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty + (Score_Tracker.awardScore)
 	
-	if score >= S_Target_Score:
+	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins):
 		S_texture.visible = true
 	elif score >= A_Target_Score:
 		A_texture.visible = true
@@ -67,3 +67,8 @@ func _process(delta):
 	if Input.is_action_just_pressed("Jump"):
 		start_game()
 	pass
+
+
+func _on_button_pressed():
+	start_game()
+	pass # Replace with function body.

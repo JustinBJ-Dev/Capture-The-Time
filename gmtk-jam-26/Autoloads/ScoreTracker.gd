@@ -4,6 +4,8 @@ var totalCoins: float = 0
 var coinsCollects: float = 0
 var CoinScore: float
 
+var awardScore: float = 0.1
+
 var time_took: float
 var time_penalty: float = 0
 
@@ -33,3 +35,6 @@ func penalize(amount : float) -> void:
 	time_penalty += amount
 	#print(amount)
 	pass
+
+func reward(amount : float) -> void:
+	awardScore += amount

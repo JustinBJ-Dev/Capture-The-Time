@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dvlt28acchp7a" path="res://Placeholder assets/Tiles/Transparent/tile_0010.png" id="2_lx1gs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lq66"]
+size = Vector2(32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4wn86"]
 atlas = ExtResource("2_lx1gs")

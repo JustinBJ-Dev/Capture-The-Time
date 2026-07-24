@@ -47,6 +47,8 @@ LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
+pen_1_amt = 0.05
+pen_2_amt = 0.1
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
 
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]

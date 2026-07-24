@@ -16,6 +16,8 @@ var penTimer: float = 0
 @export var pen_2: float = 10
 @export var pen_2_amt: float = 0.04
 
+@export var award_amt: float = 0.1
+
 
 
 func _ready():
@@ -55,19 +57,28 @@ func penalties() -> void:
 		Score_Tracker.penalize(pen_1_amt)
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
+		
 	pass
+
+func awards() -> void:
+	
+	if penTimer < pen_1:
+		Score_Tracker.reward(award_amt)
+	print(award_amt)
+	print(Score_Tracker.time_penalty)
 
 func _time_penalty() -> void:
 	Score_Tracker.penalize(0.7)
 
 func _on_flag_collected():
 	flag_count -= 1
-	
+	penalties()
 	if flag_count == 0:
 		LevelPortal.Enabled = true
 
 func _change_scene() -> void:
 	penalties()
+	awards()
 	Score_Tracker.stop_tracking()
 	if NextScene != "FILL ME":
 		Scene_Loader.load_scene(NextScene)
