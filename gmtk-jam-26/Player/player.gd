@@ -51,6 +51,7 @@ func set_respawn() -> void:
 
 func _physics_process(delta):
 	
+	
 	if enable_horizantal_movement == true:
 		hori_movement(delta)
 	
@@ -143,4 +144,5 @@ func handle_gravity(delta: float) -> void:
 
 func death(body: Node2D ) -> void:
 	self.global_position = respawn_coordnates
+	Score_Tracker.penalize(0.01)
 	pass

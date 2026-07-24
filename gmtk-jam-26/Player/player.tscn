@@ -117,8 +117,8 @@ radius = 6.0
 height = 22.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p7o00"]
-radius = 4.0
-height = 8.0
+radius = 3.0
+height = 6.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pj23d"]
 radius = 4.0
@@ -136,7 +136,7 @@ ledgeCast = NodePath("LedgeCast")
 slideCast = NodePath("SlideCast")
 slideCast_Right = NodePath("SlideCastRight")
 jump_buffer_time = 0.25
-slide_buffer_time = 0.17
+slide_buffer_time = 0.174
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
 sprite_frames = SubResource("SpriteFrames_p7o00")
@@ -147,12 +147,13 @@ position = Vector2(-2, 1)
 shape = SubResource("CapsuleShape2D_i3pqv")
 
 [node name="Sliding" type="CollisionShape2D" parent="." unique_id=648379243]
-position = Vector2(0, 8)
+position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_p7o00")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state", "debug_label")]
 script = ExtResource("3_hqtel")
 initail_state = NodePath("Idle")
+debug_label = NodePath("../Label")
 metadata/_custom_type_script = "uid://qvxwhy41gdev"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "Slide", "parent")]
@@ -223,6 +224,12 @@ shape = SubResource("CircleShape2D_pj23d")
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
 gizmo_extents = 1000.0
+
+[node name="Label" type="Label" parent="." unique_id=222436359]
+offset_left = -16.0
+offset_top = -30.0
+offset_right = 24.0
+offset_bottom = -7.0
 
 [connection signal="area_entered" from="HurtBox" to="." method="death"]
 [connection signal="body_entered" from="HurtBox" to="." method="death"]

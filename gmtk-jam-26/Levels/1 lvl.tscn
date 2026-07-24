@@ -1,18 +1,18 @@
 [gd_scene format=4 uid="uid://cy4e5cmkp23vd"]
 
-[ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_uo8oc"]
-[ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_ik8vs"]
-[ext_resource type="PackedScene" uid="uid://fm1tcemd3scj" path="res://Player/player.tscn" id="2_wvewk"]
-[ext_resource type="TileSet" uid="uid://qdwfyvwfy6h4" path="res://Custom Asset/Tileset V1.tres" id="3_uo8oc"]
-[ext_resource type="PackedScene" uid="uid://cccqmv2pchko3" path="res://Enitities/coin.tscn" id="3_wvewk"]
-[ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_vk52j"]
-[ext_resource type="PackedScene" uid="uid://7d3ri47s1a2r" path="res://Enitities/flag.tscn" id="4_xtg75"]
-[ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_vvhgr"]
-[ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_aom0h"]
+[ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_4uhmo"]
+[ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_63c4p"]
+[ext_resource type="TileSet" uid="uid://qdwfyvwfy6h4" path="res://Custom Asset/Tileset V1.tres" id="3_lkmai"]
+[ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="4_21wjh"]
+[ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="5_6w2a2"]
+[ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="6_4takn"]
+[ext_resource type="PackedScene" uid="uid://fm1tcemd3scj" path="res://Player/player.tscn" id="7_q1ttn"]
+[ext_resource type="PackedScene" uid="uid://cccqmv2pchko3" path="res://Enitities/coin.tscn" id="8_0b0qa"]
+[ext_resource type="PackedScene" uid="uid://7d3ri47s1a2r" path="res://Enitities/flag.tscn" id="9_yf2rn"]
 
 [node name="Level 1" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
-script = ExtResource("1_uo8oc")
-NextScene = &"res://Levels/Level 2.tscn"
+script = ExtResource("1_4uhmo")
+NextScene = &"uid://w1r1x0ixi7xm"
 LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
@@ -24,27 +24,27 @@ pen_2_amt = 0.1
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
 
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
-script = ExtResource("2_ik8vs")
+script = ExtResource("2_63c4p")
 LevelManager = NodePath("..")
 metadata/_custom_type_script = "uid://cqm2fndj3yhay"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1826903072]
 tile_map_data = PackedByteArray("AAAAABAAAAAFAAEAAAABABAAAAAGAAEAAAACABAAAAAGAAEAAAADABAAAAAGAAEAAAAEABAAAAAGAAEAAAAFABAAAAAGAAEAAAAGABAAAAAGAAEAAAAHABAAAAAGAAEAAAAIABAAAAAGAAEAAAAJABAAAAAGAAEAAAAKABAAAAAGAAEAAAALABAAAAAGAAEAAAAMABAAAAAGAAEAAAANABAAAAAGAAEAAAAOABAAAAAGAAEAAAAPABAAAAAGAAEAAAAQABAAAAAGAAEAAAARABAAAAAGAAEAAAASABAAAAAGAAEAAAATABAAAAAGAAEAAAAUABAAAAAGAAEAAAAVABAAAAAGAAEAAAAWABAAAAAGAAEAAAAXABAAAAAGAAEAAAAYABAAAAAGAAEAAAAZABAAAAAGAAEAAAAaABAAAAAGAAEAAAAbABAAAAAGAAEAAAAcABAAAAAGAAEAAAAdABAAAAAHAAEAAAAcAA8AAAADAAIAAAAcAA4AAAACAAEAAAAbAA4AAAACAAEAAAAaAA4AAAACAAEAAAAZAA4AAAACAAEAAAAYAA4AAAABAAEAAAAYAA8AAAABAAIAAAAZAA8AAAACAAIAAAAaAA8AAAACAAIAAAAbAA8AAAACAAIAAAAAAAwAAAAGAAEAAAABAAwAAAAGAAEAAAACAAwAAAAGAAEAAAADAAwAAAAGAAEAAAAEAAwAAAAGAAEAAAAFAAwAAAAGAAEAAAAGAAwAAAAGAAEAAAAHAAwAAAAHAAEAAAD//wAAAAADAAIAAAD//wEAAAADAAIAAAD//wIAAAADAAIAAAD//wMAAAADAAIAAAD//wQAAAADAAIAAAD//wUAAAADAAIAAAD//wYAAAADAAIAAAD//wcAAAADAAIAAAD//wgAAAADAAIAAAD//wkAAAADAAIAAAD//woAAAADAAIAAAD//wsAAAADAAIAAAD//wwAAAADAAIAAAD//w0AAAADAAIAAAD//w4AAAADAAIAAAD//w8AAAADAAIAAAD//xAAAAADAAIAAAD//xEAAAADAAIAAAAeAAAAAAADAAIAAAAeAAEAAAADAAIAAAAeAAIAAAADAAIAAAAeAAMAAAADAAIAAAAeAAQAAAADAAIAAAAeAAUAAAADAAIAAAAeAAYAAAADAAIAAAAeAAcAAAADAAIAAAAeAAgAAAADAAIAAAAeAAkAAAADAAIAAAAeAAoAAAADAAIAAAAeAAsAAAADAAIAAAAeAAwAAAADAAIAAAAeAA0AAAADAAIAAAAeAA4AAAADAAIAAAAeAA8AAAADAAIAAAAeABAAAAADAAIAAAAeABEAAAADAAIAAAAdAA8AAAACAAIAAAAdAA4AAAACAAEAAAA=")
-tile_set = ExtResource("3_uo8oc")
+tile_set = ExtResource("3_lkmai")
 
-[node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_vk52j")]
+[node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_21wjh")]
 
-[node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_vvhgr")]
+[node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_6w2a2")]
 position = Vector2(24, 176)
 
-[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_aom0h")]
-wait_time = 10000.0
+[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_4takn")]
+wait_time = 20.0
 
-[node name="Player" parent="." unique_id=1544653373 instance=ExtResource("2_wvewk")]
+[node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_q1ttn")]
 position = Vector2(24, 241)
 
-[node name="Coin" parent="." unique_id=918545587 instance=ExtResource("3_wvewk")]
+[node name="Coin" parent="." unique_id=918545587 instance=ExtResource("8_0b0qa")]
 position = Vector2(192, 240)
 
-[node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("4_xtg75")]
+[node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("9_yf2rn")]
 position = Vector2(464, 216)

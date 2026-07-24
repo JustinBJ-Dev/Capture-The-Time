@@ -17,7 +17,7 @@ func enter_state() -> void:
 	parent.standard_collider_enabled(false)
 	parent.play_animation("NewSlide")
 	
-	Audio.play_sound("Slide")
+	SFX.play_sound("Slide")
 	
 	true_speed = set_speed
 	flip = false
@@ -31,13 +31,16 @@ func update(delta: float) -> void:
 		#print("2")
 		switch_state.emit(Jump)
 	elif counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false:
-		#print("2")
+		print("2")
 		switch_state.emit(Idle)
 
 func physics_update(delta: float) -> void:
 	
 	parent.speed = true_speed*parent.last_direction
 	flip_dir()
+	
+	if parent.is_on_floor() != true:
+		switch_state.emit(Jump)
 
 func flip_dir() -> void:
 	if (parent.ledgeCast.is_colliding() == true && flip == false) && (parent.slideCast.is_colliding() == true and parent.slideCast_Right.is_colliding() == true):
@@ -51,7 +54,7 @@ func flip_dir() -> void:
 	elif parent.ledgeCast.is_colliding() == true && flip == false && (parent.slideCast.is_colliding() == true or parent.slideCast_Right.is_colliding() == true) :
 		parent.slide_buffer_counter = 0
 		switch_state.emit(Idle)
-		#print("3")
+		print("3")
 	pass
 
 

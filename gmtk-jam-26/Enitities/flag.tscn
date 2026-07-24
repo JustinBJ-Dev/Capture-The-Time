@@ -48,6 +48,5 @@ shape = SubResource("RectangleShape2D_8lq66")
 light_mask = 2
 visibility_layer = 2
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"collected"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

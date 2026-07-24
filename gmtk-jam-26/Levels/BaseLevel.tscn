@@ -18,20 +18,23 @@ Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
 
+[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_sxshs")]
+wait_time = 10.0
+
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
 script = ExtResource("2_sxshs")
 LevelManager = NodePath("..")
 metadata/_custom_type_script = "uid://cqm2fndj3yhay"
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1826903072]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1826903072]
+tile_set = ExtResource("3_nispo")
+
+[node name="Decor" type="TileMapLayer" parent="." unique_id=1932230368]
 tile_set = ExtResource("3_nispo")
 
 [node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("4_rwpw5")]
 
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("5_nispo")]
-
-[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("6_sxshs")]
-wait_time = 10.0
 
 [node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_nispo")]
 

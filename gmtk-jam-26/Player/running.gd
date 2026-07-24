@@ -27,5 +27,7 @@ func update(delta: float) -> void:
 func physics_update(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") and parent.coyote_jumper == true:
 		switch_state.emit(Jump)
+	elif !parent.is_on_floor():
+		switch_state.emit(Jump)
 		
 	parent.speed = lerp(parent.speed, set_speed*parent.x_movement, acceleration)

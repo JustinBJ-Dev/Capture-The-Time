@@ -24,16 +24,21 @@ var short_hop: bool = false
 
 
 var timer = 0.5
+var falling: bool = false
 
 
 func enter_state() -> void:
-	parent.enable_horizantal_movement = true
-	short_hop_counter = 0
-	short_hop = false
-	timer = 0.5
-	parent.velocity.y = jump_force
+	if parent.velocity.y <= 0:
+		falling = true
 	
-	Audio.play_sound("Jump")
+	parent.enable_horizantal_movement = true
+	if falling == true and parent.is_on_floor():
+		short_hop_counter = 0
+		short_hop = false
+		timer = 0.5
+		parent.velocity.y = jump_force
+		SFX.play_sound("Jump")
+	
 
 func physics_update(delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)
@@ -65,3 +70,6 @@ func handle_short_hop(delta: float) -> void:
 	if !Input.is_action_pressed("Jump") and short_hop_counter > short_hop_time and short_hop == false:
 		parent.velocity.y = 0
 		short_hop = true
+
+func  exit_state() -> void:
+	falling = false

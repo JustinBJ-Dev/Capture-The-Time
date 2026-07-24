@@ -2,6 +2,8 @@ class_name StateMachine extends Node
 
 @export var initail_state: State
 
+@export var debug_label: Label
+
 var active_state: State
 
 func _ready() -> void:
@@ -11,6 +13,8 @@ func _ready() -> void:
 	change_state(initail_state)
 
 func _process(delta):
+	if debug_label != null:
+		debug_label.text = active_state.name
 	#print(active_state)
 	if active_state:
 		active_state.update(delta)

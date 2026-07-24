@@ -16,6 +16,6 @@ func _process(delta):
 
 func _on_body_entered(body):
 	emit_signal("Coin_Collected")
-	Audio.play_sound("Coin")
+	SFX.play_sound("Coin")
 	queue_free()
 	pass # Replace with function body.

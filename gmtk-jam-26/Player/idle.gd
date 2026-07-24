@@ -22,6 +22,9 @@ func physics_update(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") or parent.jump_counter_counter > 0:
 		if parent.coyote_jumper == true:
 			switch_state.emit(Jump_State)
+	if parent.is_on_floor() != true:
+		print("6")
+		switch_state.emit(Jump_State)
 		
 	if Input.is_action_just_pressed("Slide") or  parent.slide_buffer_counter > 0:
 		if parent.is_on_floor():
