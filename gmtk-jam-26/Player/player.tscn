@@ -120,7 +120,7 @@ height = 22.0
 radius = 4.0
 height = 8.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "ledgeCast", "slideCast")]
+[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "ledgeCast", "slideCast", "slideCast_Right")]
 collision_mask = 6
 script = ExtResource("1_onrkg")
 sprite = NodePath("AnimatedSprite2D")
@@ -129,6 +129,7 @@ jump_force = -250
 coyote_time = 0.1
 ledgeCast = NodePath("LedgeCast")
 slideCast = NodePath("SlideCast")
+slideCast_Right = NodePath("SlideCastRight")
 jump_buffer_time = 0.25
 slide_buffer_time = 0.17
 
@@ -190,6 +191,11 @@ metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
 position = Vector2(-8, 5)
+target_position = Vector2(0, -20)
+collision_mask = 2
+
+[node name="SlideCastRight" type="RayCast2D" parent="." unique_id=630613366]
+position = Vector2(8, 5)
 target_position = Vector2(0, -20)
 collision_mask = 2
 
