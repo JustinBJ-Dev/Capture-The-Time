@@ -38,7 +38,7 @@ func _ready():
 	pass # Replace with function body.
 
 func start_counting() -> void:
-	#print("ITS A COMIN")
+	#("ITS A COMIN")
 	Score_Tracker.start_tracking()
 
 func _process(delta):
@@ -60,15 +60,12 @@ func penalties() -> void:
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
 		print(name,name)
-		
 	pass
 
 func awards() -> void:
 	
 	if penTimer < pen_1:
 		Score_Tracker.reward(award_amt)
-	#print(award_amt)
-	#print(Score_Tracker.time_penalty)
 
 func _time_penalty() -> void:
 	Score_Tracker.penalize(0.7)

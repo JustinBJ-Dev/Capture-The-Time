@@ -47,6 +47,7 @@ shape = SubResource("RectangleShape2D_8lq66")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=767095057]
 light_mask = 2
 visibility_layer = 2
+z_index = 1
 sprite_frames = SubResource("SpriteFrames_p7o00")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

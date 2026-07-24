@@ -223,7 +223,6 @@ position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_pj23d")
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
-gizmo_extents = 1000.0
 
 [node name="Label" type="Label" parent="." unique_id=222436359]
 offset_left = -16.0

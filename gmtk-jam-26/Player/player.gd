@@ -78,7 +78,7 @@ func update_flip() -> void:
 	if last_direction == 1:
 		sprite.flip_h = false
 		ledgeCast.target_position.x = 20.0
-		#print("5")
+		#("5")
 	elif  last_direction == -1:
 		sprite.flip_h = true
 		ledgeCast.target_position.x = -20.0
@@ -100,7 +100,7 @@ func update_coyote_time(delta: float) -> void:
 func update_jump_buffer(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		jump_counter_counter = jump_buffer_time
-	#print(jump_counter_counter)
+	#(jump_counter_counter)
 	if jump_counter_counter > 0:
 		jump_counter_counter -= delta
 	pass

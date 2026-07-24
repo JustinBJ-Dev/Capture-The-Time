@@ -45,12 +45,12 @@ func physics_update(delta: float) -> void:
 	timer -= 0.1
 	
 	parent.speed = lerp(parent.speed, air_speed*parent.x_movement, air_resist)
-	#print(timer < -0.5)
+	#(timer < -0.5)
 	if parent.velocity.y <= 0:
 		parent.play_animation("Up")
 	else:
 		parent.play_animation("Down")
-	#print(short_hop_counter)
+	#(short_hop_counter)
 	
 	handle_short_hop(delta)
 	#handle_ledge_hopping()

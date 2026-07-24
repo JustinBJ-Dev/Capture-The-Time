@@ -33,7 +33,6 @@ func stop_tracking():
 
 func penalize(amount : float) -> void:
 	time_penalty += amount
-	#print(amount)
 	pass
 
 func reward(amount : float) -> void:
