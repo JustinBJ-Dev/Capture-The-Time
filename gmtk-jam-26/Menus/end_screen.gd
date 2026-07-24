@@ -58,17 +58,14 @@ func scoring_logic() -> void:
 	else:
 		F_texture.visible = true
 
-func start_game():
-	Scene_Loader.load_scene(Scene_Loader.First_Level)
-	Score_Tracker.start_tracking()
-	Score_Tracker.reset()
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if Input.is_action_just_pressed("Jump"):
-		start_game()
+		Score_Tracker.start_game()
 	pass
 
 
 func _on_button_pressed():
-	start_game()
+	Score_Tracker.start_game()
 	pass # Replace with function body.

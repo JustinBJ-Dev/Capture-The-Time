@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://5cpbbjrsc0fw" path="res://Sounds/completeLevel.wav" id="6_xk7bj"]
 [ext_resource type="AudioStream" uid="uid://bd8g8mw1mhc80" path="res://Sounds/Open.wav" id="8_6hnxv"]
 
-[node name="Audio" type="Node" unique_id=2067950853]
+[node name="SFX" type="Node" unique_id=2067950853]
 script = ExtResource("1_alfnc")
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1290551094]

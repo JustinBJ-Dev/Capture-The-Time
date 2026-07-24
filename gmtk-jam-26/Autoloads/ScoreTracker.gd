@@ -37,3 +37,10 @@ func penalize(amount : float) -> void:
 
 func reward(amount : float) -> void:
 	awardScore += amount
+
+func start_game():
+	Scene_Loader.load_scene(Scene_Loader.First_Level)
+	start_tracking()
+	reset()
+	if Song_Manager.current_song == null:
+		Song_Manager.play(Song_Manager.Normal_Song)

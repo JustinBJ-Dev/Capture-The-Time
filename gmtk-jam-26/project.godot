@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Scene_Loader="*uid://b1ugc6ayoiids"
 Score_Tracker="*uid://bfow12hurto2j"
 SFX="*uid://dovvljec86aga"
+Song_Manager="*uid://d3c1anqom35x4"
 
 [display]
 

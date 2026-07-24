@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d3c1anqom35x4"]
+
+[ext_resource type="AudioStream" uid="uid://ccwafmoelf51f" path="res://Sounds/Songs/final mix.mp3" id="1_erqbg"]
+[ext_resource type="Script" uid="uid://bbkvb5u7yb45p" path="res://Autoloads/songs.gd" id="1_ij1ss"]
+[ext_resource type="AudioStream" uid="uid://h32t3xfrn5pn" path="res://Sounds/Songs/slowed and reverb.mp3" id="2_ij1ss"]
+[ext_resource type="Script" uid="uid://dbofv08biom44" path="res://Sounds/Songs/song_logic.gd" id="3_tolhp"]
+
+[node name="Songs" type="Node" unique_id=269499664 node_paths=PackedStringArray("Normal_Song", "Slowed_And_Reverb")]
+script = ExtResource("1_ij1ss")
+Normal_Song = NodePath("Normal Song")
+Slowed_And_Reverb = NodePath("Slowed and Reverb")
+
+[node name="Normal Song" type="AudioStreamPlayer" parent="." unique_id=1524233344]
+stream = ExtResource("1_erqbg")
+script = ExtResource("3_tolhp")
+
+[node name="Slowed and Reverb" type="AudioStreamPlayer" parent="." unique_id=864968260]
+stream = ExtResource("2_ij1ss")
+script = ExtResource("3_tolhp")
+
+[connection signal="SongFinished" from="Normal Song" to="." method="song_finishes"]
+[connection signal="SongFinished" from="Slowed and Reverb" to="." method="song_finishes"]
