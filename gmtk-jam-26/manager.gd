@@ -99,11 +99,8 @@ func add_time(time : float) -> void:
 func penalties() -> void:
 	if penTimer > pen_1:
 		Score_Tracker.penalize(pen_1_amt)
-		print(self.name, "yellow")
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
-		print(self.name, "red")
-		print("---")
 	pass
 
 func awards() -> void:

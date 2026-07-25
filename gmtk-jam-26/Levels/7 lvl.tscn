@@ -57,10 +57,10 @@ position = Vector2(205, 80)
 position = Vector2(16, 241)
 
 [node name="Coin" parent="." unique_id=918545587 instance=ExtResource("8_u82rt")]
-position = Vector2(440, 240)
+position = Vector2(440, 248)
 
 [node name="Coin2" parent="." unique_id=385618531 instance=ExtResource("8_u82rt")]
-position = Vector2(344, 176)
+position = Vector2(344, 184)
 
 [node name="Flag" parent="." unique_id=1634771857 instance=ExtResource("9_slc42")]
 position = Vector2(14, 136)

@@ -21,7 +21,7 @@ Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
 pen_1 = 6.0
 pen_1_amt = 0.05
-pen_2 = 9.0
+pen_2 = 8.0
 pen_2_amt = 0.1
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
 
