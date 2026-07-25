@@ -1,6 +1,6 @@
 extends Node
 
-var got_s_rank: bool = false
+var got_s_rank: bool = true
 
 var totalCoins: float = 0
 var coinsCollects: float = 0

@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_tec0w"]
 [ext_resource type="PackedScene" uid="uid://8ki2xkx8gybp" path="res://Enitities/level_timer.tscn" id="2_7q1w7"]
+[ext_resource type="PackedScene" uid="uid://ckqun14topogo" path="res://Back Ground/back_ground.tscn" id="2_es8lu"]
 [ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="3_es8lu"]
+[ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="3_qgok8"]
 [ext_resource type="TileSet" uid="uid://qdwfyvwfy6h4" path="res://Custom Asset/Tileset V1.tres" id="4_qgok8"]
 [ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="5_t6yan"]
 [ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="6_omqp7"]
@@ -19,6 +21,20 @@ LevelPortal = NodePath("Portal")
 pen_1 = 7.0
 pen_2 = 13.0
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
+
+[node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_es8lu")]
+color = Color(0.97, 0.75983334, 0, 0.89411765)
+
+[node name="128Block" parent="BackGround" unique_id=1182337092 instance=ExtResource("3_qgok8")]
+position = Vector2(472, 242)
+CW = false
+
+[node name="128Block2" parent="BackGround" unique_id=381470879 instance=ExtResource("3_qgok8")]
+position = Vector2(-16, 64)
+
+[node name="128Block3" parent="BackGround" unique_id=1380947795 instance=ExtResource("3_qgok8")]
+position = Vector2(213, 152)
+speed = 10.0
 
 [node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("2_7q1w7")]
 wait_time = 15.0

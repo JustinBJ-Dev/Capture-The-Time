@@ -15,7 +15,7 @@
 
 [sub_resource type="Theme" id="Theme_6u8ri"]
 
-[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
+[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,6 +25,7 @@ grow_vertical = 2
 script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
+MusicMenu = NodePath("VBoxContainer2/HBoxContainer/Choose_Music")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
 A_Target_Score = 0.95
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
@@ -53,7 +54,28 @@ position = Vector2(192, 216)
 speed = 4.0
 
 [node name="128Block4" parent="BackGround" unique_id=156425963 instance=ExtResource("3_4kttn")]
-position = Vector2(192, 216)
+position = Vector2(-8, 280)
+
+[node name="128Block5" parent="BackGround" unique_id=1490559295 instance=ExtResource("3_4kttn")]
+position = Vector2(248, 100)
+scale = Vector2(4.5115542, 2.8411922)
+speed = 6.0
+still = true
+
+[node name="128Block6" parent="BackGround" unique_id=579689500 instance=ExtResource("3_4kttn")]
+position = Vector2(328, 256)
+speed = 3.0
+CW = false
+
+[node name="128Block7" parent="BackGround" unique_id=528807453 instance=ExtResource("3_4kttn")]
+position = Vector2(424, 80)
+speed = 2.0
+CW = false
+
+[node name="128Block8" parent="BackGround" unique_id=1580972200 instance=ExtResource("3_4kttn")]
+position = Vector2(440, 249)
+speed = 7.0
+CW = false
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1875093442]
 layout_mode = 1
@@ -126,6 +148,12 @@ text = "Try Again"
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("8_6u8ri")
+item_count = 2
+popup/item_0/text = "Normal"
+popup/item_0/id = 0
+popup/item_1/text = "Slowed + Reverb"
+popup/item_1/id = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=677029490]
 custom_minimum_size = Vector2(100, 0)

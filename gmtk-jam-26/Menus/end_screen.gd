@@ -5,6 +5,7 @@ var score: float
 @export_group("Labels")
 @export var TokensLabel: Label
 @export var SecondsLabel: Label
+@export var MusicMenu: OptionButton
 
 @export_group("Grades")
 @export_subgroup("S")
@@ -32,6 +33,7 @@ func _ready():
 	display_seconds_took()
 	display_tokens_collected()
 	
+	display_music()
 	pass # Replace with function body.
 
 func display_tokens_collected() -> void:
@@ -47,6 +49,7 @@ func scoring_logic() -> void:
 	
 	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0:
 		S_texture.visible = true
+		Score_Tracker.got_s_rank = true
 	elif score >= A_Target_Score:
 		A_texture.visible = true
 	elif score >= B_Target_Score:
@@ -58,6 +61,11 @@ func scoring_logic() -> void:
 	else:
 		F_texture.visible = true
 
+func display_music():
+	if Score_Tracker.got_s_rank == true:
+		MusicMenu.visible = true
+	else: 
+		MusicMenu.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
