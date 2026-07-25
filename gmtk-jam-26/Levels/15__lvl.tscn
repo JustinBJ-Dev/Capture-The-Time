@@ -109,10 +109,10 @@ anchor_mode = 0
 [node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("7_eot0x")]
 
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("8_xdncy")]
-position = Vector2(926, 176)
+position = Vector2(942, 176)
 
 [node name="Player" parent="." unique_id=1544653373 instance=ExtResource("9_2biu6")]
-position = Vector2(864, 176)
+position = Vector2(892, 178)
 facing_right = false
 
 [node name="Coin" parent="." unique_id=918545587 instance=ExtResource("10_g37s5")]

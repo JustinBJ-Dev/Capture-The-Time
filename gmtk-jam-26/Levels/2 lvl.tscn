@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="3_7rxcc"]
 [ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="3_ejiwr"]
 [ext_resource type="TileSet" uid="uid://qdwfyvwfy6h4" path="res://Custom Asset/Tileset V1.tres" id="4_ejiwr"]
+[ext_resource type="Texture2D" uid="uid://bewwerdgu7m62" path="res://Back Ground/WhiteBlock.png" id="4_nopfq"]
 [ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="5_nopfq"]
 [ext_resource type="PackedScene" uid="uid://d0got6gn724x2" path="res://Enitities/portal.tscn" id="6_eli7c"]
 [ext_resource type="PackedScene" uid="uid://fm1tcemd3scj" path="res://Player/player.tscn" id="7_mra3p"]
@@ -27,9 +28,12 @@ metadata/_custom_type_script = "uid://byusog4cfrr2b"
 color = Color(0.94253767, 0.77469105, 0.34219274, 0.85882354)
 
 [node name="128Block" parent="BackGround" unique_id=1182337092 instance=ExtResource("3_ejiwr")]
+modulate = Color(0.5176471, 0, 0, 1)
+self_modulate = Color(1, 1, 1, 0.1882353)
 position = Vector2(232, 160)
+texture = ExtResource("4_nopfq")
 speed = 6.0
-still = true
+CW = false
 
 [node name="128Block2" parent="BackGround" unique_id=2073656906 instance=ExtResource("3_ejiwr")]
 position = Vector2(80, 104)
@@ -37,8 +41,10 @@ scale = Vector2(1.0272862, 0.34280115)
 speed = 6.0
 
 [node name="128Block3" parent="BackGround" unique_id=2010371640 instance=ExtResource("3_ejiwr")]
+self_modulate = Color(1, 1, 1, 0.4392157)
 position = Vector2(360, 249)
 scale = Vector2(1.0272862, 0.34280115)
+texture = ExtResource("4_nopfq")
 speed = 6.0
 still = true
 

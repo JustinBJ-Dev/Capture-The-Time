@@ -35,6 +35,7 @@ position = Vector2(136, 88)
 scale = Vector2(0.9291938, 0.82735085)
 
 [node name="128Block2" parent="Background" unique_id=772300442 instance=ExtResource("3_21wjh")]
+modulate = Color(1, 1, 1, 0.24705882)
 position = Vector2(320, 168)
 scale = Vector2(0.9883063, -1.3776586)
 CW = false
@@ -45,7 +46,7 @@ scale = Vector2(0.89639544, 7.3823295)
 still = true
 
 [node name="128Block4" parent="Background" unique_id=743321667 instance=ExtResource("3_21wjh")]
-position = Vector2(120, 128)
+position = Vector2(176, 238)
 scale = Vector2(1.1206512, 0.2905056)
 still = true
 

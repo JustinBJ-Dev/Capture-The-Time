@@ -23,7 +23,7 @@ var penTimer: float = 0
 @export var pen_1_amt: float = 0.04
 var pen1_played: bool = false
 @export var pen_2: float = 10
-@export var pen_2_amt: float = 0.04
+@export var pen_2_amt: float = 0.1
 var pen2_played: bool = false
 
 @export_subgroup("Reward")
@@ -99,13 +99,15 @@ func add_time(time : float) -> void:
 func penalties() -> void:
 	if penTimer > pen_1:
 		Score_Tracker.penalize(pen_1_amt)
+		print("pen1")
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
+		print("pen2")
 	pass
 
 func awards() -> void:
-	
 	if penTimer < pen_1:
+		print("award")
 		Score_Tracker.reward(award_amt)
 
 func _time_penalty() -> void:
