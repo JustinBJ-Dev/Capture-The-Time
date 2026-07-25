@@ -11,7 +11,6 @@ func _process(delta):
 	pass
 
 func play_sound(soundname : StringName) -> void:
-	print(soundname)
 	for i in get_children():
 		if i is AudioStreamPlayer:
 			if i.name == soundname:

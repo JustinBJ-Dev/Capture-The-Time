@@ -43,11 +43,13 @@ self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
 position = Vector2(384, 296)
 scale = Vector2(-0.9733534, -0.9733534)
 speed = 1.0
+metadata/_edit_lock_ = true
 
 [node name="128Block3" parent="." unique_id=584328179 instance=ExtResource("3_n7uib")]
 self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
 position = Vector2(512, 328)
 speed = 2.0
+metadata/_edit_lock_ = true
 
 [node name="128Block4" parent="." unique_id=1981949427 instance=ExtResource("3_n7uib")]
 self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
@@ -55,6 +57,7 @@ position = Vector2(752, 232)
 scale = Vector2(0.96929204, 0.96929204)
 speed = 8.0
 CW = false
+metadata/_edit_lock_ = true
 
 [node name="128Block5" parent="." unique_id=1914783177 instance=ExtResource("3_n7uib")]
 self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
@@ -62,18 +65,21 @@ position = Vector2(384, 40)
 scale = Vector2(0.94839215, 0.94839215)
 speed = 8.0
 CW = false
+metadata/_edit_lock_ = true
 
 [node name="128Block6" parent="." unique_id=1595805675 instance=ExtResource("3_n7uib")]
 self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
 position = Vector2(712, 48)
 scale = Vector2(0.6853783, 0.6853783)
 speed = 8.0
+metadata/_edit_lock_ = true
 
 [node name="128Block2" parent="." unique_id=1515397720 instance=ExtResource("3_n7uib")]
 self_modulate = Color(0.68651396, 0.653064, 0.10917107, 1)
 position = Vector2(480, 128)
-scale = Vector2(10.519998, 1)
+scale = Vector2(10.519998, 0.44)
 still = true
+metadata/_edit_lock_ = true
 
 [node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("4_h0l7e")]
 wait_time = 25.0
@@ -113,7 +119,7 @@ facing_right = false
 position = Vector2(528, 56)
 
 [node name="Coin2" parent="." unique_id=174929789 instance=ExtResource("10_g37s5")]
-position = Vector2(176, 184)
+position = Vector2(24, 184)
 
 [node name="Coin3" parent="." unique_id=1061118277 instance=ExtResource("10_g37s5")]
 position = Vector2(736, 184)
@@ -123,3 +129,9 @@ position = Vector2(944, 40)
 
 [node name="Flag2" parent="." unique_id=162057039 instance=ExtResource("11_atsud")]
 position = Vector2(24, 56)
+
+[node name="Flag3" parent="." unique_id=481902462 instance=ExtResource("11_atsud")]
+position = Vector2(24, 56)
+
+[node name="Flag4" parent="." unique_id=1223660739 instance=ExtResource("11_atsud")]
+position = Vector2(152, 184)

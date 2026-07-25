@@ -51,7 +51,6 @@ LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
-pen_1 = 4.0
 pen_1_amt = 0.05
 pen_2 = 7.0
 pen_2_amt = 0.1
