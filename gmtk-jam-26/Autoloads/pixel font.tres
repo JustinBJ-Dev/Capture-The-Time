@@ -1,0 +1,6 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://coq7wne7ovjya"]
+
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="1_3aj0x"]
+
+[resource]
+font = ExtResource("1_3aj0x")

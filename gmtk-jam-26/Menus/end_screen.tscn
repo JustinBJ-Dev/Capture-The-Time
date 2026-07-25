@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://b1ktria8282w4" path="res://Grades/Let C.png" id="3_o30kn"]
 [ext_resource type="Texture2D" uid="uid://b86b0ro82q3gi" path="res://Grades/Let D.png" id="4_c2jle"]
 [ext_resource type="Texture2D" uid="uid://c46tsp144ubt4" path="res://Grades/Let F.png" id="5_h501e"]
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="8_6u8ri"]
 [ext_resource type="Texture2D" uid="uid://3mvd2at3gcfx" path="res://Grades/Score Reveal.png" id="8_c2jle"]
+[ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="10_1q2y6"]
 
 [sub_resource type="Theme" id="Theme_6u8ri"]
 
@@ -94,6 +96,7 @@ theme = SubResource("Theme_6u8ri")
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "Try Again"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=677029490]
@@ -116,19 +119,23 @@ texture = ExtResource("8_c2jle")
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1889704990]
 layout_mode = 2
 text = "Tokens Collected:"
+label_settings = ExtResource("10_1q2y6")
 clip_text = true
 
 [node name="TokenLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1412404499]
 layout_mode = 2
 text = "10/50"
+label_settings = ExtResource("10_1q2y6")
 
 [node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=970266016]
 layout_mode = 2
 text = "Time Took:"
+label_settings = ExtResource("10_1q2y6")
 
 [node name="TimeTook Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=335610533]
 layout_mode = 2
 text = "20.54 Seconds"
+label_settings = ExtResource("10_1q2y6")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=150175129]
 layout_mode = 0

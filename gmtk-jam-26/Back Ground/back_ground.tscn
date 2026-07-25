@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ckqun14topogo"]
+
+[node name="BackGround" type="ColorRect" unique_id=1515149648]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.75257045, 0.7889557, 0.94904774, 1)
+metadata/_edit_lock_ = true

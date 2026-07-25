@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://byusog4cfrr2b" path="res://manager.gd" id="1_7pdlg"]
 [ext_resource type="Script" uid="uid://cqm2fndj3yhay" path="res://Enitities/coin_manager.gd" id="2_ju8yo"]
+[ext_resource type="PackedScene" uid="uid://ckqun14topogo" path="res://Back Ground/back_ground.tscn" id="2_k7jal"]
+[ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="3_gnluj"]
 [ext_resource type="Texture2D" uid="uid://36it65al2v67" path="res://Custom Asset/Block-0.png" id="3_k7jal"]
 [ext_resource type="TileSet" uid="uid://qdwfyvwfy6h4" path="res://Custom Asset/Tileset V1.tres" id="4_gnluj"]
 [ext_resource type="PackedScene" uid="uid://k4oh45w1uif4" path="res://GUI/time_label.tscn" id="5_apmg8"]
@@ -54,6 +56,25 @@ pen_1_amt = 0.05
 pen_2 = 9.0
 pen_2_amt = 0.1
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
+
+[node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_k7jal")]
+color = Color(0.6205, 0.65492505, 0.85, 1)
+
+[node name="128Block" parent="BackGround" unique_id=1182337092 instance=ExtResource("3_gnluj")]
+position = Vector2(24, 24)
+speed = 8.0
+
+[node name="128Block2" parent="BackGround" unique_id=1246354971 instance=ExtResource("3_gnluj")]
+position = Vector2(120, 128)
+speed = 6.0
+CW = false
+
+[node name="128Block3" parent="BackGround" unique_id=74164612 instance=ExtResource("3_gnluj")]
+position = Vector2(192, 216)
+speed = 4.0
+
+[node name="128Block4" parent="BackGround" unique_id=1476971425 instance=ExtResource("3_gnluj")]
+position = Vector2(192, 216)
 
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
 script = ExtResource("2_ju8yo")

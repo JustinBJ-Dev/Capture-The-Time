@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://de05kq0sod3w2"]
 
 [ext_resource type="Script" uid="uid://c7lvxxsj6oka0" path="res://Menus/main_menu.gd" id="1_jf8mj"]
+[ext_resource type="PackedScene" uid="uid://ckqun14topogo" path="res://Back Ground/back_ground.tscn" id="2_11gta"]
+[ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="2_p3jrs"]
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="3_at0u2"]
 
 [node name="Main Menu" type="Control" unique_id=2062535915]
 layout_mode = 3
@@ -11,6 +14,29 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jf8mj")
 First_Level = "uid://cc5d6yd3y15g"
+
+[node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_11gta")]
+layout_mode = 0
+
+[node name="128Block" parent="." unique_id=1182337092 instance=ExtResource("2_p3jrs")]
+position = Vector2(88, 88)
+
+[node name="128Block2" parent="." unique_id=1096364731 instance=ExtResource("2_p3jrs")]
+position = Vector2(448, 256)
+scale = Vector2(1, 0.14049216)
+speed = 3.0
+still = true
+
+[node name="128Block3" parent="." unique_id=222947415 instance=ExtResource("2_p3jrs")]
+position = Vector2(400, 96)
+scale = Vector2(0.64789253, 0.6113318)
+speed = 4.0
+
+[node name="128Block4" parent="." unique_id=1716088977 instance=ExtResource("2_p3jrs")]
+position = Vector2(296, 176)
+scale = Vector2(1.4332929, 1.2340366)
+speed = 10.0
+CW = false
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=778945265]
 layout_mode = 1
@@ -29,6 +55,7 @@ size_flags_vertical = 10
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_at0u2")
 action_mode = 0
 text = "Start"
 

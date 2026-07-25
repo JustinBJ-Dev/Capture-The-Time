@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5ti2sftt87vp"]
+
+[ext_resource type="Texture2D" uid="uid://dukdval25t8h7" path="res://Back Ground/128Block.png" id="1_y4vpo"]
+[ext_resource type="Script" uid="uid://cye5e3i4b0ijk" path="res://Back Ground/Spinny blocks.gd" id="2_ao5vd"]
+
+[node name="128Block" type="Sprite2D" unique_id=1182337092]
+modulate = Color(1, 1, 1, 0.42352942)
+texture = ExtResource("1_y4vpo")
+script = ExtResource("2_ao5vd")

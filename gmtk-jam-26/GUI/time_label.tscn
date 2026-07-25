@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://k4oh45w1uif4"]
 
 [ext_resource type="Script" uid="uid://yg666eedqq2n" path="res://GUI/time_label.gd" id="1_ngov7"]
+[ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="2_gtemd"]
 
 [node name="TimeLabel" type="CanvasLayer" unique_id=504446602 node_paths=PackedStringArray("timelabel")]
 script = ExtResource("1_ngov7")
@@ -18,4 +19,7 @@ grow_vertical = 2
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(16, 0)
 text = "Level Timer"
+label_settings = ExtResource("2_gtemd")
