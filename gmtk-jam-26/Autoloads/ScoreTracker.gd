@@ -1,6 +1,6 @@
 extends Node
 
-var got_s_rank: bool = true
+var got_s_rank: bool = false
 
 var totalCoins: float = 0
 var coinsCollects: float = 0
@@ -10,6 +10,8 @@ var awardScore: float = 0.1
 
 var time_took: float
 var time_penalty: float = 0
+
+var current_level_time: float
 
 func _ready():
 	set_process(false)

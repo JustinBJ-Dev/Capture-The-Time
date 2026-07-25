@@ -182,7 +182,7 @@ texture = ExtResource("8_c2jle")
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1889704990]
 layout_mode = 2
-text = "Tokens Collected:"
+text = "Clocks Collected:"
 label_settings = ExtResource("10_1q2y6")
 clip_text = true
 

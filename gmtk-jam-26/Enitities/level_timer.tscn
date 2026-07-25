@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://8ki2xkx8gybp"]
 
+[ext_resource type="Script" uid="uid://dr28hssxx5nju" path="res://Enitities/level_timer.gd" id="1_xi1hi"]
+
 [node name="Level Timer" type="Timer" unique_id=1977885977]
 wait_time = 13.0
 one_shot = true
 autostart = true
+script = ExtResource("1_xi1hi")

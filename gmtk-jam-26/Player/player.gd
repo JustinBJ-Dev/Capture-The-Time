@@ -4,6 +4,7 @@ class_name  Player extends CharacterBody2D
 @export var facing_right: bool = true
 @export var sprite: AnimatedSprite2D
 @export var respawn_point : Marker2D
+@export var time_label : Label
 var respawn_coordnates: Vector2
 
 @export_group("Movement")
@@ -48,6 +49,9 @@ func _ready():
 
 func set_respawn() -> void:
 	respawn_coordnates = respawn_point.global_position
+
+func _process(delta):
+	time_label.text = str(Score_Tracker.current_level_time).pad_decimals(1)
 
 func _physics_process(delta):
 	

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://chyokb3jlb824" path="res://Player/running.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://bw383gk6wcdoe" path="res://Player/jump.gd" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://4ytweo3vm1tl" path="res://Player/slide.gd" id="7_vtle1"]
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="11_apopc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5htga"]
 atlas = ExtResource("4_x3vf3")
@@ -123,12 +124,13 @@ height = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_pj23d"]
 radius = 4.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "respawn_point", "ledgeCast", "slideCast", "slideCast_Right")]
+[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "respawn_point", "time_label", "ledgeCast", "slideCast", "slideCast_Right")]
 z_index = 1
 collision_mask = 6
 script = ExtResource("1_onrkg")
 sprite = NodePath("AnimatedSprite2D")
 respawn_point = NodePath("RespawnPoint")
+time_label = NodePath("TimeLabel")
 gravity = 500
 jump_force = -250
 coyote_time = 0.1
@@ -140,7 +142,7 @@ slide_buffer_time = 0.174
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
 sprite_frames = SubResource("SpriteFrames_p7o00")
-animation = &"Down"
+animation = &"NewIdle"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
 position = Vector2(-2, 1)
@@ -223,11 +225,20 @@ shape = SubResource("CircleShape2D_pj23d")
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
 
-[node name="Label" type="Label" parent="." unique_id=222436359]
+[node name="debuglabel" type="Label" parent="." unique_id=222436359]
 offset_left = -16.0
 offset_top = -30.0
 offset_right = 24.0
 offset_bottom = -7.0
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1674288433]
+offset_left = -12.0
+offset_top = -26.0
+offset_right = 28.0
+offset_bottom = -3.0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("11_apopc")
+text = "Time"
 
 [connection signal="area_entered" from="HurtBox" to="." method="death"]
 [connection signal="body_entered" from="HurtBox" to="." method="death"]

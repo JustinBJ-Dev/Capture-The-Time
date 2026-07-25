@@ -3,6 +3,12 @@ class_name  Manager extends Node2D
 @export var NextScene: StringName = &"FILL ME"
 @export var straightToEnd : bool = false
 
+@export_group("Double Level")
+@export var DoubleLevel: bool = false
+@export var DoubleMarker: Marker2D
+@export var camera : Camera2D
+@export var player : Player
+
 @export_group("Node")
 @export var LevelTimer: Timer
 @export var TimerLabel: TimeGUI
@@ -19,7 +25,14 @@ var penTimer: float = 0
 
 @export var award_amt: float = 0.05
 
-
+func change_camera() -> void:
+	if DoubleLevel == true:
+		print(DoubleMarker.global_position.x - player.global_position.x < 0)
+		if DoubleMarker.global_position.x - player.global_position.x < 0:
+			camera.offset.x = 480
+		elif DoubleMarker.global_position.x - player.global_position.x > 0:
+			camera.offset.x = 0
+	pass
 
 func _ready():
 	start_counting()
@@ -44,6 +57,7 @@ func start_counting() -> void:
 func _process(delta):
 	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
 	penTimer += delta
+	change_camera()
 	pass
 
 func add_time(time : float) -> void:

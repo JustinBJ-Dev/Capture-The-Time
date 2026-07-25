@@ -24,6 +24,7 @@ func stop(song : AudioStreamPlayer):
 
 func song_finishes(song: AudioStreamPlayer) -> void:
 	if current_song == song:
+		await get_tree().create_timer(5).timeout
 		play(song)
 		
 	else:
