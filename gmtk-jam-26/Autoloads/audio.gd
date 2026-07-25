@@ -19,6 +19,5 @@ func play_sound(soundname : StringName) -> void:
 	pass
 
 func sfx_volume_value(value: float):
-	print(value)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(value))
 	pass

@@ -55,7 +55,7 @@ func scoring_logic() -> void:
 	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0:
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
-	elif score >= A_Target_Score:
+	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins >= 0):
 		A_texture.visible = true
 	elif score >= B_Target_Score:
 		B_texture.visible = true

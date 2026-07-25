@@ -38,6 +38,8 @@ func physics_update(delta: float) -> void:
 		switch_state.emit(Jump)
 	elif (parent.is_on_floor() == false && parent.jump_buffer_counter > 0 and parent.coyote_time_counter > 0):
 		switch_state.emit(Jump)
+	elif counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false && parent.slide_buffer_counter > 0 && parent.is_on_floor() == true:
+		switch_state.emit(self)
 	elif counting_timer <= 0 and parent.slideCast.is_colliding() == false and parent.slideCast_Right.is_colliding() == false:
 		switch_state.emit(Idle)
 

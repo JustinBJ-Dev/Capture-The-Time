@@ -2,6 +2,7 @@ class_name  Manager extends Node2D
 
 @export var NextScene: StringName = &"FILL ME"
 @export var straightToEnd : bool = false
+@export var testing : bool
 
 @export_group("Double Level")
 @export var DoubleLevel: bool = false
@@ -34,6 +35,8 @@ func change_camera() -> void:
 	pass
 
 func _ready():
+	Song_Manager.backup_song()
+	
 	start_counting()
 	for i in get_children():
 		if i is Coin:
@@ -80,8 +83,11 @@ func add_time(time : float) -> void:
 func penalties() -> void:
 	if penTimer > pen_1:
 		Score_Tracker.penalize(pen_1_amt)
+		print(self.name, "yellow")
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
+		print(self.name, "red")
+		print("---")
 	pass
 
 func awards() -> void:
@@ -100,9 +106,13 @@ func _on_flag_collected():
 		SFX.play_sound("Door")
 
 func _change_scene() -> void:
+	
 	penalties()
 	awards()
 	Score_Tracker.stop_tracking()
+	if testing == true:
+		LevelTimer.paused = true
+		return
 	if straightToEnd == true:
 		NextScene = "uid://b1mac1avpaf4"
 		

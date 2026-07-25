@@ -22,13 +22,16 @@ func stop(song : AudioStreamPlayer):
 
 func song_finishes(song: AudioStreamPlayer) -> void:
 	if current_song == song:
-		await get_tree().create_timer(5).timeout
+		await get_tree().create_timer(1).timeout
 		play(song)
 		
 	else:
 		return
 
 func song_volume_value(value: float):
-	print(value)
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Songs"), linear_to_db(value))
 	pass
+
+func backup_song() -> void:
+	if current_song == null:
+		play(Slowed_And_Reverb)
