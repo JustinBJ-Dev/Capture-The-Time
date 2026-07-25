@@ -14,6 +14,7 @@
 
 [node name="12 lvl" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("DoubleMarker", "camera", "player", "LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_g2tu1")
+NextScene = &"uid://cqyfxs2jf53r5"
 DoubleLevel = true
 DoubleMarker = NodePath("CameraMarker")
 camera = NodePath("Camera2D")

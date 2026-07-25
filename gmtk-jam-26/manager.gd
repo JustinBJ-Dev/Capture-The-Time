@@ -24,6 +24,7 @@ var penTimer: float = 0
 @export var pen_2: float = 10
 @export var pen_2_amt: float = 0.04
 
+@export_subgroup("Reward")
 @export var award_amt: float = 0.05
 
 func change_camera() -> void:
@@ -36,6 +37,7 @@ func change_camera() -> void:
 
 func _ready():
 	Song_Manager.backup_song()
+	
 	
 	start_counting()
 	for i in get_children():
@@ -65,11 +67,15 @@ func _process(delta):
 	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
 	penTimer += delta
 	
-	if penTimer > pen_1:
+	Score_Tracker.current_level_time = LevelTimer.wait_time
+	
+	if penTimer > pen_1 && Score_Tracker.second_penalty == false:
 		Score_Tracker.first_penalty = true
-	if  penTimer > pen_2:
+		
+	if  penTimer > pen_2 && Score_Tracker.first_penalty == true:
 		Score_Tracker.second_penalty = true
 	
+		
 	change_camera()
 	pass
 
