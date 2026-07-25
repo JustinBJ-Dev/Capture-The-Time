@@ -55,13 +55,13 @@ func scoring_logic() -> void:
 	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0:
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
-	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins >= 0):
+	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins >= 0) && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.7:
 		A_texture.visible = true
-	elif score >= B_Target_Score:
+	elif score >= B_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.5:
 		B_texture.visible = true
 	elif score >= C_Target_Score:
 		C_texture.visible = true
-	elif score > D_Target_Score or Score_Tracker.CoinScore > 0.45:
+	elif score > D_Target_Score or (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.25:
 		D_texture.visible = true
 	else:
 		F_texture.visible = true

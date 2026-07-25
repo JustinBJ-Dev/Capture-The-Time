@@ -59,7 +59,7 @@ tile_set = ExtResource("4_nmuol")
 [node name="TimeLabel" parent="." unique_id=504446602 instance=ExtResource("5_d4o0a")]
 
 [node name="Portal" parent="." unique_id=555292012 instance=ExtResource("6_7ovyw")]
-position = Vector2(472, 192)
+position = Vector2(464, 192)
 
 [node name="Player" parent="." unique_id=1544653373 instance=ExtResource("7_6looi")]
 position = Vector2(32, 145)

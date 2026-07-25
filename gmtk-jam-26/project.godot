@@ -13,7 +13,7 @@ config_version=5
 config/name="Capture The Time"
 run/main_scene="uid://de05kq0sod3w2"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://gkfdm6bpfncx"
 
 [autoload]
 

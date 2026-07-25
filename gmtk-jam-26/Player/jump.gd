@@ -3,6 +3,7 @@ extends State
 @export var idle: State
 @export var Run_State: State
 @export var slide: State
+@export var falling: State
 
 
 @export_group("Jump")
@@ -24,20 +25,17 @@ var short_hop: bool = false
 
 
 var timer = 0.5
-var falling: bool = false
 
 
 func enter_state() -> void:
-	if parent.velocity.y <= 0:
-		falling = true
+	
 	
 	parent.enable_horizantal_movement = true
-	if (falling == true and parent.is_on_floor()) or (parent.coyote_time_counter > 0 and parent.jump_buffer_counter > 0):
-		short_hop_counter = 0
-		short_hop = false
-		timer = 0.5
-		parent.velocity.y = jump_force
-		SFX.play_sound("Jump")
+	short_hop_counter = 0
+	short_hop = false
+	timer = 0.5
+	parent.velocity.y = jump_force
+	SFX.play_sound("Jump")
 	
 
 func physics_update(delta: float) -> void:
@@ -65,11 +63,10 @@ func physics_update(delta: float) -> void:
 func handle_short_hop(delta: float) -> void:
 	if parent.velocity.y <= 0:
 		short_hop_counter += delta
+	else:
+		return
 	
 	
 	if !Input.is_action_pressed("Jump") and short_hop_counter > short_hop_time and short_hop == false and parent.velocity.y < 0:
 		parent.velocity.y = 0
-		short_hop = true
-
-func  exit_state() -> void:
-	falling = false
+		

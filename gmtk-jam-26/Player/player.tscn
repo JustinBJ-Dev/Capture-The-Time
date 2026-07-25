@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://chyokb3jlb824" path="res://Player/running.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://bw383gk6wcdoe" path="res://Player/jump.gd" id="6_fhl08"]
 [ext_resource type="Script" uid="uid://4ytweo3vm1tl" path="res://Player/slide.gd" id="7_vtle1"]
+[ext_resource type="Script" uid="uid://doskgh1hifxbk" path="res://Player/falling.gd" id="11_5htga"]
 [ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="11_apopc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5htga"]
@@ -133,11 +134,11 @@ respawn_point = NodePath("RespawnPoint")
 time_label = NodePath("TimeLabel")
 gravity = 500
 jump_force = -250
-coyote_time = 0.1
+coyote_time = 0.15
 ledgeCast = NodePath("LedgeCast")
 slideCast = NodePath("SlideCast")
 slideCast_Right = NodePath("SlideCastRight")
-jump_buffer_time = 0.25
+jump_buffer_time = 0.3
 slide_buffer_time = 0.174
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1192461811]
@@ -152,39 +153,54 @@ shape = SubResource("CapsuleShape2D_i3pqv")
 position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_p7o00")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state", "debug_label")]
 script = ExtResource("3_hqtel")
 initail_state = NodePath("Idle")
+debug_label = NodePath("../debuglabel")
 metadata/_custom_type_script = "uid://qvxwhy41gdev"
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "Slide", "parent")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "Slide", "Falling", "parent")]
 script = ExtResource("4_k53q1")
 Run_State = NodePath("../Running")
 Jump_State = NodePath("../Jump")
 Slide = NodePath("../Slide")
+Falling = NodePath("../Falling")
 decceleration = 0.35
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
-[node name="Running" type="Node" parent="StateMachine" unique_id=1405756084 node_paths=PackedStringArray("Jump", "Idle", "Slide", "parent")]
+[node name="Running" type="Node" parent="StateMachine" unique_id=1405756084 node_paths=PackedStringArray("Jump", "Idle", "Slide", "Falling", "parent")]
 script = ExtResource("5_k53q1")
 Jump = NodePath("../Jump")
 Idle = NodePath("../Idle")
 Slide = NodePath("../Slide")
+Falling = NodePath("../Falling")
 set_speed = 15000.0
 acceleration = 0.5
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
-[node name="Jump" type="Node" parent="StateMachine" unique_id=681226262 node_paths=PackedStringArray("idle", "Run_State", "slide", "parent")]
+[node name="Jump" type="Node" parent="StateMachine" unique_id=681226262 node_paths=PackedStringArray("idle", "Run_State", "slide", "falling", "parent")]
 script = ExtResource("6_fhl08")
 idle = NodePath("../Idle")
 Run_State = NodePath("../Running")
 slide = NodePath("../Slide")
+falling = NodePath("../Falling")
 jump_force = -265
 air_speed = 15000.0
 air_resist = 0.5
 short_hop_time = 0.2
+parent = NodePath("../..")
+metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
+
+[node name="Falling" type="Node" parent="StateMachine" unique_id=960525573 node_paths=PackedStringArray("idle", "Run_State", "slide", "jump", "parent")]
+script = ExtResource("11_5htga")
+idle = NodePath("../Idle")
+Run_State = NodePath("../Running")
+slide = NodePath("../Slide")
+jump = NodePath("../Jump")
+air_speed = 15000.0
+air_resist = 0.5
 parent = NodePath("../..")
 metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
@@ -227,9 +243,10 @@ shape = SubResource("CircleShape2D_pj23d")
 
 [node name="debuglabel" type="Label" parent="." unique_id=222436359]
 offset_left = -16.0
-offset_top = -30.0
+offset_top = -46.0
 offset_right = 24.0
-offset_bottom = -7.0
+offset_bottom = -23.0
+text = "Debug"
 
 [node name="TimeLabel" type="Label" parent="." unique_id=1674288433]
 z_index = 19
