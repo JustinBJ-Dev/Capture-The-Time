@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="3_at0u2"]
 [ext_resource type="Texture2D" uid="uid://bmk2joo0nxeh5" path="res://Menus/MENU PICTURE.png" id="3_cxdly"]
 
-[node name="Main Menu" type="Control" unique_id=2062535915]
+[node name="Main Menu" type="Control" unique_id=2062535915 node_paths=PackedStringArray("MUSIC", "SFX_S")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +15,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jf8mj")
 First_Level = "uid://cc5d6yd3y15g"
+MUSIC = NodePath("VBoxContainer2/MUSIC")
+SFX_S = NodePath("VBoxContainer2/SFX")
 
 [node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_11gta")]
 layout_mode = 0
@@ -29,7 +31,7 @@ texture = ExtResource("3_cxdly")
 position = Vector2(88, 88)
 
 [node name="128Block2" parent="." unique_id=1096364731 instance=ExtResource("2_p3jrs")]
-position = Vector2(448, 256)
+position = Vector2(416, 255)
 scale = Vector2(1, 0.14049216)
 speed = 3.0
 still = true
@@ -75,14 +77,50 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1172569063]
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1193511001]
+custom_minimum_size = Vector2(0, 70)
+clip_contents = true
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = 2
+anchor_top = 1.0
 anchor_bottom = 1.0
-grow_vertical = 2
+offset_top = -16.0
+offset_right = 200.0
+grow_vertical = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=975989745]
+[node name="Music Value" type="Label" parent="VBoxContainer2" unique_id=1690656999]
 layout_mode = 2
+size_flags_horizontal = 0
 size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("3_at0u2")
+text = "Music"
+
+[node name="MUSIC" type="HSlider" parent="VBoxContainer2" unique_id=2128072781]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+max_value = 1.5
+step = 0.001
+
+[node name="SFX Vale" type="Label" parent="VBoxContainer2" unique_id=1519696065]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("3_at0u2")
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="VBoxContainer2" unique_id=1416646158]
+layout_mode = 2
+max_value = 1.5
+step = 0.001
+
+[node name="Label" type="Label" parent="." unique_id=176872970]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 248.0
+offset_right = 472.0
+offset_bottom = 271.0
+theme_override_fonts/font = ExtResource("3_at0u2")
+text = "Press R to restart"
 
 [connection signal="pressed" from="VBoxContainer/VBoxContainer2/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="drag_ended" from="VBoxContainer2/SFX" to="." method="_on_sfx_drag_ended"]

@@ -14,7 +14,7 @@
 [ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="10_1q2y6"]
 [ext_resource type="Theme" uid="uid://dxca3kuo1yi3g" path="res://Menus/dropdown.tres" id="10_4kttn"]
 
-[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
+[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "MUSIC", "SFX_S", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,6 +25,8 @@ script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
 MusicMenu = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music")
+MUSIC = NodePath("HBoxContainer2/VBoxContainer/MUSIC")
+SFX_S = NodePath("HBoxContainer2/VBoxContainer/SFX")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
 A_Target_Score = 0.95
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
@@ -202,9 +204,44 @@ text = "20.54 Seconds"
 label_settings = ExtResource("10_1q2y6")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=150175129]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer2" unique_id=573944487]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="Music Value" type="Label" parent="HBoxContainer2/VBoxContainer" unique_id=1063325428]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("8_6u8ri")
+text = "Music"
+
+[node name="MUSIC" type="HSlider" parent="HBoxContainer2/VBoxContainer" unique_id=244075181]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+max_value = 1.5
+step = 0.001
+
+[node name="SFX Vale" type="Label" parent="HBoxContainer2/VBoxContainer" unique_id=1180973623]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("8_6u8ri")
+text = "SFX"
+
+[node name="SFX" type="HSlider" parent="HBoxContainer2/VBoxContainer" unique_id=1456257499]
+layout_mode = 2
+max_value = 1.5
+step = 0.001
 
 [connection signal="pressed" from="VBoxContainer2/HBoxContainer/Try again" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music" to="." method="select_music"]
+[connection signal="drag_ended" from="HBoxContainer2/VBoxContainer/SFX" to="." method="_on_sfx_drag_ended"]

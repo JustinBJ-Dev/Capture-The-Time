@@ -7,6 +7,10 @@ var score: float
 @export var SecondsLabel: Label
 @export var MusicMenu: OptionButton
 
+@export_group("Sounds")
+@export var MUSIC: HSlider
+@export var SFX_S: HSlider
+
 @export_group("Grades")
 @export_subgroup("S")
 @export var S_Target_Score: float = 1
@@ -34,6 +38,7 @@ func _ready():
 	display_tokens_collected()
 	
 	display_music()
+	audio_sliders()
 	pass # Replace with function body.
 
 func display_tokens_collected() -> void:
@@ -80,7 +85,18 @@ func _process(delta):
 		Score_Tracker.start_game()
 	pass
 
-
 func _on_button_pressed():
 	Score_Tracker.start_game()
+	pass # Replace with function body.
+
+func audio_sliders():
+	SFX_S.value = db_to_linear(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("SFX"))))
+	MUSIC.value = db_to_linear(db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Songs"))))
+	
+	MUSIC.value_changed.connect(Song_Manager.song_volume_value, MUSIC.value)
+	SFX_S.value_changed.connect(SFX.sfx_volume_value, SFX_S.value)
+	pass
+
+func _on_sfx_drag_ended(value_changed):
+	SFX.play_sound("Jump")
 	pass # Replace with function body.

@@ -56,9 +56,8 @@ func start_counting() -> void:
 	Score_Tracker.second_penalty = false
 
 func _process(delta):
-	if Input.is_action_just_pressed("ui_accept"):
-		Song_Manager.play(Song_Manager.Slowed_And_Reverb)
-	
+	if Input.is_action_just_pressed("Restart"):
+		Score_Tracker.start_game()
 	
 	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
 	penTimer += delta

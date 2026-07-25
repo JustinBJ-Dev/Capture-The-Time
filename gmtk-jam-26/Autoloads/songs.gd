@@ -27,3 +27,8 @@ func song_finishes(song: AudioStreamPlayer) -> void:
 		
 	else:
 		return
+
+func song_volume_value(value: float):
+	print(value)
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Songs"), linear_to_db(value))
+	pass
