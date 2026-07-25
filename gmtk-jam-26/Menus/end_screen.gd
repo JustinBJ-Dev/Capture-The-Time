@@ -50,14 +50,14 @@ func display_seconds_took() -> void:
 	pass
 
 func scoring_logic() -> void:
-	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty + (Score_Tracker.awardScore)
+	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty + Score_Tracker.awardScore
 	
 	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0 or (score >= 1.8):
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
 	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins >= 0) && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.8:
 		A_texture.visible = true
-	elif score >= B_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.5 && Score_Tracker.time_took <= 110:
+	elif score >= B_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.5 && Score_Tracker.time_took <= 105:
 		B_texture.visible = true
 	elif score >= C_Target_Score:
 		C_texture.visible = true
