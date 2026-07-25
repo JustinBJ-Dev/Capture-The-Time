@@ -6,13 +6,11 @@ extends Node
 var current_song: AudioStreamPlayer
 
 func play(song: AudioStreamPlayer):
-	print(song)
 	if current_song != song:
 		for i in get_children():
 			if i is AudioStreamPlayer:
 				if i == current_song:
 					i.stop()
-	print(song)
 	if song.playing != true:
 		song.play()
 		current_song = song

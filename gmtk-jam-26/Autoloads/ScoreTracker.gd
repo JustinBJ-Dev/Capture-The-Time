@@ -12,6 +12,8 @@ var time_took: float
 var time_penalty: float = 0
 
 var current_level_time: float
+var first_penalty: bool
+var second_penalty: bool
 
 func _ready():
 	set_process(false)

@@ -27,7 +27,6 @@ var penTimer: float = 0
 
 func change_camera() -> void:
 	if DoubleLevel == true:
-		print(DoubleMarker.global_position.x - player.global_position.x < 0)
 		if DoubleMarker.global_position.x - player.global_position.x < 0:
 			camera.offset.x = 480
 		elif DoubleMarker.global_position.x - player.global_position.x > 0:
@@ -53,10 +52,22 @@ func _ready():
 func start_counting() -> void:
 	#("ITS A COMIN")
 	Score_Tracker.start_tracking()
+	Score_Tracker.first_penalty = false
+	Score_Tracker.second_penalty = false
 
 func _process(delta):
+	if Input.is_action_just_pressed("ui_accept"):
+		Song_Manager.play(Song_Manager.Slowed_And_Reverb)
+	
+	
 	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
 	penTimer += delta
+	
+	if penTimer > pen_1:
+		Score_Tracker.first_penalty = true
+	if  penTimer > pen_2:
+		Score_Tracker.second_penalty = true
+	
 	change_camera()
 	pass
 
@@ -70,10 +81,8 @@ func add_time(time : float) -> void:
 func penalties() -> void:
 	if penTimer > pen_1:
 		Score_Tracker.penalize(pen_1_amt)
-		print(name)
 	if  penTimer > pen_2:
 		Score_Tracker.penalize(pen_2_amt)
-		print(name,name)
 	pass
 
 func awards() -> void:
@@ -82,7 +91,7 @@ func awards() -> void:
 		Score_Tracker.reward(award_amt)
 
 func _time_penalty() -> void:
-	Score_Tracker.penalize(0.7)
+	Score_Tracker.penalize(0.5)
 
 func _on_flag_collected():
 	flag_count -= 1

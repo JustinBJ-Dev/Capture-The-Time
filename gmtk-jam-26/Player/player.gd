@@ -52,6 +52,7 @@ func set_respawn() -> void:
 
 func _process(delta):
 	time_label.text = str(Score_Tracker.current_level_time).pad_decimals(1)
+	update_label()
 
 func _physics_process(delta):
 	
@@ -67,6 +68,14 @@ func _physics_process(delta):
 	handle_gravity(delta)
 	
 	move_and_slide()
+
+func update_label() -> void:
+	if Score_Tracker.second_penalty == true:
+		time_label.modulate = Color(1.0, 0.0, 0.0)
+	elif  Score_Tracker.first_penalty == true:
+		time_label.modulate = Color(1.0, 1.0, 0.0, 1.0)
+	else:
+		time_label.modulate = Color(1.0, 1.0, 1.0)
 
 func update_direction() -> void:
 	if x_movement == 0:

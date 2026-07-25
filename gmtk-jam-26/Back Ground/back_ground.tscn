@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ckqun14topogo"]
 
 [node name="BackGround" type="ColorRect" unique_id=1515149648]
+z_index = -66
 offset_right = 480.0
 offset_bottom = 270.0
 mouse_filter = 2

@@ -37,16 +37,14 @@ func physics_update(delta: float) -> void:
 	parent.speed = true_speed*parent.last_direction
 	flip_dir()
 	
-	if parent.is_on_floor() != true:
-		switch_state.emit(Jump)
+	#if parent.is_on_floor() != true:
+		#switch_state.emit(Jump)
 
 func flip_dir() -> void:
 	if (parent.ledgeCast.is_colliding() == true && flip == false) && (parent.slideCast.is_colliding() == true and parent.slideCast_Right.is_colliding() == true):
-		#print("1")
 		true_speed *= -1
 		flip = true
 	elif parent.ledgeCast.is_colliding() == true && flip == false && parent.is_on_wall():
-		#print("4")
 		true_speed *= -1
 		flip = true
 	elif parent.ledgeCast.is_colliding() == true && flip == false && (parent.slideCast.is_colliding() == true or parent.slideCast_Right.is_colliding() == true) :
