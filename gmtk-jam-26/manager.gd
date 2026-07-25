@@ -21,8 +21,10 @@ var flag_count : int = 0
 var penTimer: float = 0
 @export var pen_1: float = 5
 @export var pen_1_amt: float = 0.04
+var pen1_played: bool = false
 @export var pen_2: float = 10
 @export var pen_2_amt: float = 0.04
+var pen2_played: bool = false
 
 @export_subgroup("Reward")
 @export var award_amt: float = 0.05
@@ -69,11 +71,19 @@ func _process(delta):
 	
 	Score_Tracker.current_level_time = LevelTimer.wait_time
 	
+	
 	if penTimer > pen_1 && Score_Tracker.second_penalty == false:
 		Score_Tracker.first_penalty = true
+		if pen1_played == false:
+			SFX.play_sound("Penalty")
+			pen1_played = true
 		
 	if  penTimer > pen_2 && Score_Tracker.first_penalty == true:
 		Score_Tracker.second_penalty = true
+		if pen2_played == false:
+			SFX.play_sound("Penalty")
+			pen2_played = true
+			
 	
 		
 	change_camera()
