@@ -153,10 +153,9 @@ shape = SubResource("CapsuleShape2D_i3pqv")
 position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_p7o00")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state", "debug_label")]
+[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
 script = ExtResource("3_hqtel")
 initail_state = NodePath("Idle")
-debug_label = NodePath("../debuglabel")
 metadata/_custom_type_script = "uid://qvxwhy41gdev"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "Slide", "Falling", "parent")]
@@ -242,6 +241,7 @@ shape = SubResource("CircleShape2D_pj23d")
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
 
 [node name="debuglabel" type="Label" parent="." unique_id=222436359]
+visible = false
 offset_left = -16.0
 offset_top = -46.0
 offset_right = 24.0
