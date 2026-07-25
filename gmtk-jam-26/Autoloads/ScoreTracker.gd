@@ -1,5 +1,7 @@
 extends Node
 
+var got_s_rank: bool = false
+
 var totalCoins: float = 0
 var coinsCollects: float = 0
 var CoinScore: float

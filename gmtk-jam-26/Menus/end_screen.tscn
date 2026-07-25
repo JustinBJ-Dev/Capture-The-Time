@@ -2,8 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bihdh8alub2lj" path="res://Grades/Let A.png" id="1_q8xdl"]
 [ext_resource type="Script" uid="uid://cxi0pudtxt56j" path="res://Menus/end_screen.gd" id="1_tkeyo"]
+[ext_resource type="PackedScene" uid="uid://ckqun14topogo" path="res://Back Ground/back_ground.tscn" id="2_j72vf"]
 [ext_resource type="Texture2D" uid="uid://u8nolvgkwhcr" path="res://Grades/Let S.png" id="2_o30kn"]
 [ext_resource type="Texture2D" uid="uid://du7ljcjxjywfp" path="res://Grades/Let B.png" id="2_tkeyo"]
+[ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="3_4kttn"]
 [ext_resource type="Texture2D" uid="uid://b1ktria8282w4" path="res://Grades/Let C.png" id="3_o30kn"]
 [ext_resource type="Texture2D" uid="uid://b86b0ro82q3gi" path="res://Grades/Let D.png" id="4_c2jle"]
 [ext_resource type="Texture2D" uid="uid://c46tsp144ubt4" path="res://Grades/Let F.png" id="5_h501e"]
@@ -32,6 +34,26 @@ C_texture = NodePath("VBoxContainer2/VBoxContainer/Letter C")
 D_texture = NodePath("VBoxContainer2/VBoxContainer/Letter D")
 F_Target_Score = 0.4
 F_texture = NodePath("VBoxContainer2/VBoxContainer/Letter F")
+
+[node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_j72vf")]
+layout_mode = 0
+color = Color(0.37820002, 0.61, 0.52500665, 1)
+
+[node name="128Block" parent="BackGround" unique_id=1182337092 instance=ExtResource("3_4kttn")]
+position = Vector2(24, 24)
+speed = 8.0
+
+[node name="128Block2" parent="BackGround" unique_id=1373470666 instance=ExtResource("3_4kttn")]
+position = Vector2(120, 128)
+speed = 6.0
+CW = false
+
+[node name="128Block3" parent="BackGround" unique_id=897303133 instance=ExtResource("3_4kttn")]
+position = Vector2(192, 216)
+speed = 4.0
+
+[node name="128Block4" parent="BackGround" unique_id=156425963 instance=ExtResource("3_4kttn")]
+position = Vector2(192, 216)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1875093442]
 layout_mode = 1
@@ -89,15 +111,21 @@ stretch_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=31607545]
 layout_mode = 2
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme = SubResource("Theme_6u8ri")
 
-[node name="Button" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1470788077]
+[node name="Try again" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1470788077]
 layout_mode = 2
-size_flags_horizontal = 6
+size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "Try Again"
+
+[node name="Choose_Music" type="OptionButton" parent="VBoxContainer2/HBoxContainer" unique_id=1412909012]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=677029490]
 custom_minimum_size = Vector2(100, 0)
@@ -142,4 +170,4 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[connection signal="pressed" from="VBoxContainer2/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer2/HBoxContainer/Try again" to="." method="_on_button_pressed"]

@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ckqun14topogo" path="res://Back Ground/back_ground.tscn" id="2_11gta"]
 [ext_resource type="PackedScene" uid="uid://b5ti2sftt87vp" path="res://Back Ground/block.tscn" id="2_p3jrs"]
 [ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="3_at0u2"]
+[ext_resource type="Texture2D" uid="uid://bmk2joo0nxeh5" path="res://Menus/MENU PICTURE.png" id="3_cxdly"]
 
 [node name="Main Menu" type="Control" unique_id=2062535915]
 layout_mode = 3
@@ -17,6 +18,12 @@ First_Level = "uid://cc5d6yd3y15g"
 
 [node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_11gta")]
 layout_mode = 0
+
+[node name="TextureRect" type="TextureRect" parent="BackGround" unique_id=1881844143]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_cxdly")
 
 [node name="128Block" parent="." unique_id=1182337092 instance=ExtResource("2_p3jrs")]
 position = Vector2(88, 88)
@@ -51,7 +58,11 @@ custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_vertical = 10
 
-[node name="Button" type="Button" parent="VBoxContainer/VBoxContainer2" unique_id=698856180]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/VBoxContainer2" unique_id=875983634]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=698856180]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -59,4 +70,9 @@ theme_override_fonts/font = ExtResource("3_at0u2")
 action_mode = 0
 text = "Start"
 
-[connection signal="pressed" from="VBoxContainer/VBoxContainer2/Button" to="." method="_on_button_pressed"]
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer/VBoxContainer2/HBoxContainer" unique_id=758269926]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+
+[connection signal="pressed" from="VBoxContainer/VBoxContainer2/HBoxContainer/Button" to="." method="_on_button_pressed"]
