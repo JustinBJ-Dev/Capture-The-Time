@@ -32,7 +32,7 @@ func enter_state() -> void:
 		falling = true
 	
 	parent.enable_horizantal_movement = true
-	if falling == true and parent.is_on_floor():
+	if (falling == true and parent.is_on_floor()) or (parent.coyote_time_counter > 0 and parent.jump_buffer_counter > 0):
 		short_hop_counter = 0
 		short_hop = false
 		timer = 0.5
@@ -67,7 +67,7 @@ func handle_short_hop(delta: float) -> void:
 		short_hop_counter += delta
 	
 	
-	if !Input.is_action_pressed("Jump") and short_hop_counter > short_hop_time and short_hop == false:
+	if !Input.is_action_pressed("Jump") and short_hop_counter > short_hop_time and short_hop == false and parent.velocity.y < 0:
 		parent.velocity.y = 0
 		short_hop = true
 

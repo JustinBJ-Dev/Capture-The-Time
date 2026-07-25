@@ -30,7 +30,7 @@ var is_sliding: bool = false
 
 @export_subgroup("Buffers")
 @export var jump_buffer_time: float
-var jump_counter_counter: float
+var jump_buffer_counter: float
 @export var slide_buffer_time: float
 var slide_buffer_counter: float
 
@@ -112,10 +112,10 @@ func update_coyote_time(delta: float) -> void:
 
 func update_jump_buffer(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
-		jump_counter_counter = jump_buffer_time
-	#(jump_counter_counter)
-	if jump_counter_counter > 0:
-		jump_counter_counter -= delta
+		jump_buffer_counter = jump_buffer_time
+	#(jump_buffer_counter)
+	if jump_buffer_counter > 0:
+		jump_buffer_counter -= delta
 	pass
 
 func update_slide_buffer(delta: float) -> void:

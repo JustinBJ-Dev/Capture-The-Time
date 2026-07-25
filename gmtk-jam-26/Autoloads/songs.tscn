@@ -12,10 +12,12 @@ Slowed_And_Reverb = NodePath("Slowed and Reverb")
 
 [node name="Normal Song" type="AudioStreamPlayer" parent="." unique_id=1524233344]
 stream = ExtResource("1_erqbg")
+bus = &"Songs"
 script = ExtResource("3_tolhp")
 
 [node name="Slowed and Reverb" type="AudioStreamPlayer" parent="." unique_id=864968260]
 stream = ExtResource("2_ij1ss")
+bus = &"Songs"
 script = ExtResource("3_tolhp")
 
 [connection signal="SongFinished" from="Normal Song" to="." method="song_finishes"]

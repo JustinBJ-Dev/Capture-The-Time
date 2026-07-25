@@ -14,21 +14,32 @@ script = ExtResource("1_alfnc")
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1290551094]
 stream = ExtResource("1_b6mr6")
+pitch_scale = 0.8
+bus = &"SFX"
 
 [node name="Land" type="AudioStreamPlayer" parent="." unique_id=459352008]
 stream = ExtResource("2_alfnc")
+pitch_scale = 0.8
+bus = &"SFX"
 
 [node name="Slide" type="AudioStreamPlayer" parent="." unique_id=1860142301]
 stream = ExtResource("3_6hnxv")
+pitch_scale = 0.8
+bus = &"SFX"
 
 [node name="Coin" type="AudioStreamPlayer" parent="." unique_id=538951534]
 stream = ExtResource("4_ea13f")
+pitch_scale = 0.9
+bus = &"SFX"
 
 [node name="Flag" type="AudioStreamPlayer" parent="." unique_id=133790890]
 stream = ExtResource("5_cnv5u")
+bus = &"SFX"
 
 [node name="Complete" type="AudioStreamPlayer" parent="." unique_id=1539964232]
 stream = ExtResource("6_xk7bj")
+bus = &"SFX"
 
 [node name="Door" type="AudioStreamPlayer" parent="." unique_id=1561990825]
 stream = ExtResource("8_6hnxv")
+bus = &"SFX"
