@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://dxca3kuo1yi3g"]
+
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="1_wlt3v"]
+
+[resource]
+default_font = ExtResource("1_wlt3v")
+OptionButton/fonts/font = ExtResource("1_wlt3v")

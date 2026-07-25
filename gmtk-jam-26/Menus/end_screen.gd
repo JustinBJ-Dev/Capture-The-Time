@@ -67,6 +67,13 @@ func display_music():
 	else: 
 		MusicMenu.visible = false
 
+func select_music(option : int) -> void:
+	if option == 1:
+		Song_Manager.play(Song_Manager.Normal_Song)
+	elif option == 2:
+		Song_Manager.play(Song_Manager.Slowed_And_Reverb)
+	pass
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if Input.is_action_just_pressed("Jump"):

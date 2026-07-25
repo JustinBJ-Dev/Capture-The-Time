@@ -12,8 +12,7 @@
 [ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="8_6u8ri"]
 [ext_resource type="Texture2D" uid="uid://3mvd2at3gcfx" path="res://Grades/Score Reveal.png" id="8_c2jle"]
 [ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="10_1q2y6"]
-
-[sub_resource type="Theme" id="Theme_6u8ri"]
+[ext_resource type="Theme" uid="uid://dxca3kuo1yi3g" path="res://Menus/dropdown.tres" id="10_4kttn"]
 
 [node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
 layout_mode = 3
@@ -25,7 +24,7 @@ grow_vertical = 2
 script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
-MusicMenu = NodePath("VBoxContainer2/HBoxContainer/Choose_Music")
+MusicMenu = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
 A_Target_Score = 0.95
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
@@ -135,7 +134,7 @@ stretch_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
-theme = SubResource("Theme_6u8ri")
+theme = ExtResource("10_4kttn")
 
 [node name="Try again" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1470788077]
 layout_mode = 2
@@ -144,16 +143,25 @@ size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "Try Again"
 
-[node name="Choose_Music" type="OptionButton" parent="VBoxContainer2/HBoxContainer" unique_id=1412909012]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=1419283197]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Choose_Music" type="OptionButton" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1412909012]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 4
+theme = ExtResource("10_4kttn")
 theme_override_fonts/font = ExtResource("8_6u8ri")
-item_count = 2
-popup/item_0/text = "Normal"
-popup/item_0/id = 0
-popup/item_1/text = "Slowed + Reverb"
-popup/item_1/id = 1
+selected = 0
+item_count = 3
+popup/item_0/text = "S Rank Reward"
+popup/item_0/id = 2
+popup/item_0/disabled = true
+popup/item_0/separator = true
+popup/item_1/text = "Normal Music"
+popup/item_1/id = 0
+popup/item_2/text = "Slowed + Reverb"
+popup/item_2/id = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=677029490]
 custom_minimum_size = Vector2(100, 0)
@@ -199,3 +207,4 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [connection signal="pressed" from="VBoxContainer2/HBoxContainer/Try again" to="." method="_on_button_pressed"]
+[connection signal="item_selected" from="VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music" to="." method="select_music"]
