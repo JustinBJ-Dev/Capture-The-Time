@@ -1,0 +1,18 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://w72kqchgsqx7"
+valid=false
+
+[deps]
+
+source_file="res://Sounds/Songs/7.25.26 hard but what.mp3"
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

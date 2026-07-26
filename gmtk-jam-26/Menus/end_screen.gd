@@ -6,6 +6,9 @@ var score: float
 @export var TokensLabel: Label
 @export var SecondsLabel: Label
 @export var MusicMenu: OptionButton
+@export var TauntLabel: Label
+@export var RestartLabel: Label
+var restarttimer: float = 30.0
 
 @export_group("Sounds")
 @export var MUSIC: HSlider
@@ -55,16 +58,22 @@ func scoring_logic() -> void:
 	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0 or (score >= 1.8):
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
-	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins >= 0) && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.8:
+		taunt("S")
+	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.8:
 		A_texture.visible = true
-	elif score >= B_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.5 && Score_Tracker.time_took <= 105:
+		taunt("A")
+	elif score >= B_Target_Score:
 		B_texture.visible = true
+		taunt("B")
 	elif score >= C_Target_Score:
 		C_texture.visible = true
-	elif score > D_Target_Score or (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.25:
+		taunt("C")
+	elif score > D_Target_Score and ((Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.25 or (Score_Tracker.time_penalty < 0.25)):
 		D_texture.visible = true
+		taunt("D")
 	else:
 		F_texture.visible = true
+		taunt("F")
 
 func display_music():
 	if Score_Tracker.got_s_rank == true:
@@ -83,6 +92,7 @@ func select_music(option : int) -> void:
 func _process(delta):
 	if Input.is_action_just_pressed("Jump"):
 		Score_Tracker.start_game()
+	
 	pass
 
 func _on_button_pressed():
@@ -100,3 +110,31 @@ func audio_sliders():
 func _on_sfx_drag_ended(value_changed):
 	SFX.play_sound("Jump")
 	pass # Replace with function body.
+
+
+func taunt(grade : StringName) -> void:
+	if grade == "F":
+		TauntLabel.text = "I know you can do better than this."
+	elif grade == "D":
+		if score > D_Target_Score:
+			TauntLabel.text = "Is that best you got."
+		elif (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.25:
+			TauntLabel.text = "Maybe try playing a bit faster."
+		elif (Score_Tracker.time_penalty < 0.25):
+			TauntLabel.text = "Maybe collect some of them clocks."
+	elif  grade == "C":
+		if Score_Tracker.CoinScore < 0.5:
+			TauntLabel.text = "So you may want more clocks"
+		else:
+			TauntLabel.text = "How does it feel to be just average,\n don't you wanna be better."
+	elif grade == "B":
+		TauntLabel.text = "This is good,\n BUT could you do better."
+	elif grade == "A":
+		if Score_Tracker.time_penalty > 0 && score >= S_Target_Score:
+			TauntLabel.text = "Your almost perfect.\n But you may want to play a little faster"
+		else:
+			TauntLabel.text = "Your almost perfect,\n but I think you could do better"
+	elif grade == "S":
+		TauntLabel.text = "Congrats. You've reached the top"
+		pass
+	pass

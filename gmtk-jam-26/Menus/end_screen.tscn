@@ -14,7 +14,7 @@
 [ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="10_1q2y6"]
 [ext_resource type="Theme" uid="uid://dxca3kuo1yi3g" path="res://Menus/dropdown.tres" id="10_4kttn"]
 
-[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "MUSIC", "SFX_S", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
+[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "TauntLabel", "RestartLabel", "MUSIC", "SFX_S", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,6 +25,8 @@ script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
 MusicMenu = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music")
+TauntLabel = NodePath("VBoxContainer2/taunt")
+RestartLabel = NodePath("HBoxContainer/VBoxContainer/RESTART TIMER")
 MUSIC = NodePath("HBoxContainer2/VBoxContainer/MUSIC")
 SFX_S = NodePath("HBoxContainer2/VBoxContainer/SFX")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
@@ -32,10 +34,11 @@ A_Target_Score = 0.97
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
 B_Target_Score = 0.83
 B_texture = NodePath("VBoxContainer2/VBoxContainer/Letter B")
+C_Target_Score = 0.5
 C_texture = NodePath("VBoxContainer2/VBoxContainer/Letter C")
-D_Target_Score = 0.55
+D_Target_Score = 0.3
 D_texture = NodePath("VBoxContainer2/VBoxContainer/Letter D")
-F_Target_Score = 0.4
+F_Target_Score = 0.2
 F_texture = NodePath("VBoxContainer2/VBoxContainer/Letter F")
 
 [node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_j72vf")]
@@ -87,6 +90,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Engage" type="Label" parent="VBoxContainer2" unique_id=1662383295]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("8_6u8ri")
+text = "Post Your Best Time, Score, and Grade in the Comments!!!"
+horizontal_alignment = 2
+
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2" unique_id=546560866]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
@@ -133,6 +143,15 @@ texture = ExtResource("5_h501e")
 expand_mode = 3
 stretch_mode = 2
 
+[node name="taunt" type="Label" parent="VBoxContainer2" unique_id=1174185758]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_fonts/font = ExtResource("8_6u8ri")
+text = "Maybe collect some of them clocks."
+horizontal_alignment = 1
+autowrap_trim_flags = 0
+
 [node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=31607545]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -144,7 +163,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("8_6u8ri")
-text = "Try Again"
+text = "Play Again"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=1419283197]
 layout_mode = 2
@@ -203,6 +222,20 @@ label_settings = ExtResource("10_1q2y6")
 layout_mode = 2
 text = "20.54 Seconds"
 label_settings = ExtResource("10_1q2y6")
+
+[node name="RESTARTLABEL" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1429194225]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_6u8ri")
+theme_override_font_sizes/font_size = 23
+text = "RESTARTING IN:"
+
+[node name="RESTART TIMER" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=91442120]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_fonts/font = ExtResource("8_6u8ri")
+theme_override_font_sizes/font_size = 30
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=150175129]
 layout_mode = 1

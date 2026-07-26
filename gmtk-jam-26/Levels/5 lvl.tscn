@@ -70,7 +70,7 @@ CW = false
 [node name="128Block3" parent="BackGround" unique_id=1964863051 instance=ExtResource("3_y3aal")]
 modulate = Color(1, 1, 1, 0.1764706)
 position = Vector2(248, 176)
-scale = Vector2(4.55682, -1.0220621)
+scale = Vector2(4.55682, -0.62206197)
 texture = ExtResource("4_lj6to")
 CW = false
 still = true

@@ -54,8 +54,8 @@ func _process(delta):
 	time_label.text = str(Score_Tracker.current_level_time).pad_decimals(1)
 	update_label()
 	
-	if Input.is_action_just_pressed("Death"):
-		death(self)
+	#if Input.is_action_just_pressed("Death"):
+		#death(self)
 
 func _physics_process(delta):
 	
