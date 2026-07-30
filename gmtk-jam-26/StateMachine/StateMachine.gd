@@ -14,7 +14,7 @@ func _ready() -> void:
 
 func _process(delta):
 	if debug_label != null:
-		debug_label.text = active_state.name
+		debug_label.text = str(Score_Tracker.DEBUG_grade)
 	#(active_state)
 	if active_state:
 		active_state.update(delta)

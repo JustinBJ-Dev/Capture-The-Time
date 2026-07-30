@@ -1,7 +1,12 @@
-extends AudioStreamPlayer
+class_name SongObject extends AudioStreamPlayer
 
 signal SongFinished(Name: String)
-# Called when the node enters the scene tree for the first time.
+@export var play_next: SongObject
+@export var SnR: SongObject
+@export var Nor: SongObject
+
+@export var SlowedReverb: bool = false
+
 func  _ready():
 	finished.connect(_done)
 

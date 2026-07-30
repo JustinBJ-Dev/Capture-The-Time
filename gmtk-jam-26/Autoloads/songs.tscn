@@ -4,21 +4,48 @@
 [ext_resource type="Script" uid="uid://bbkvb5u7yb45p" path="res://Autoloads/songs.gd" id="1_ij1ss"]
 [ext_resource type="AudioStream" uid="uid://h32t3xfrn5pn" path="res://Sounds/Songs/slowed and reverb.mp3" id="2_ij1ss"]
 [ext_resource type="Script" uid="uid://dbofv08biom44" path="res://Sounds/Songs/song_logic.gd" id="3_tolhp"]
+[ext_resource type="AudioStream" uid="uid://c2qfn4k6g2a5a" path="res://Sounds/Songs/7.25.26 hard but what.mp3" id="5_a31q2"]
+[ext_resource type="AudioStream" uid="uid://p3cdq85ns2kv" path="res://Sounds/Songs/7.25.26 hard but what slowed.mp3" id="6_m4ujt"]
 
-[node name="Songs" type="Node" unique_id=269499664 node_paths=PackedStringArray("Normal_Song", "Slowed_And_Reverb")]
+[node name="Songs" type="Node" unique_id=269499664 node_paths=PackedStringArray("Normal_Song", "Slowed_And_Reverb", "Hard", "HardSlowed_And_Reverb")]
 script = ExtResource("1_ij1ss")
 Normal_Song = NodePath("Normal Song")
 Slowed_And_Reverb = NodePath("Slowed and Reverb")
+Hard = NodePath("Hard")
+HardSlowed_And_Reverb = NodePath("Hard S+R")
 
-[node name="Normal Song" type="AudioStreamPlayer" parent="." unique_id=1524233344]
+[node name="Normal Song" type="AudioStreamPlayer" parent="." unique_id=1524233344 node_paths=PackedStringArray("SnR")]
 stream = ExtResource("1_erqbg")
 bus = &"Songs"
 script = ExtResource("3_tolhp")
+SnR = NodePath("../Slowed and Reverb")
 
-[node name="Slowed and Reverb" type="AudioStreamPlayer" parent="." unique_id=864968260]
+[node name="Slowed and Reverb" type="AudioStreamPlayer" parent="." unique_id=864968260 node_paths=PackedStringArray("play_next", "Nor")]
 stream = ExtResource("2_ij1ss")
 bus = &"Songs"
 script = ExtResource("3_tolhp")
+play_next = NodePath("../Hard S+R")
+Nor = NodePath("../Normal Song")
+SlowedReverb = true
+
+[node name="Hard" type="AudioStreamPlayer" parent="." unique_id=1657181998 node_paths=PackedStringArray("play_next", "SnR")]
+stream = ExtResource("5_a31q2")
+bus = &"Songs"
+script = ExtResource("3_tolhp")
+play_next = NodePath("../Normal Song")
+SnR = NodePath("../Hard S+R")
+metadata/_custom_type_script = "uid://dbofv08biom44"
+
+[node name="Hard S+R" type="AudioStreamPlayer" parent="." unique_id=1241569545 node_paths=PackedStringArray("play_next", "Nor")]
+stream = ExtResource("6_m4ujt")
+bus = &"Songs"
+script = ExtResource("3_tolhp")
+play_next = NodePath("../Slowed and Reverb")
+Nor = NodePath("../Hard")
+SlowedReverb = true
+metadata/_custom_type_script = "uid://dbofv08biom44"
 
 [connection signal="SongFinished" from="Normal Song" to="." method="song_finishes"]
 [connection signal="SongFinished" from="Slowed and Reverb" to="." method="song_finishes"]
+[connection signal="SongFinished" from="Hard" to="." method="song_finishes"]
+[connection signal="SongFinished" from="Hard S+R" to="." method="song_finishes"]

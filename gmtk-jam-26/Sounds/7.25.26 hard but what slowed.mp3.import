@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://4hht8vixbmat"
+path="res://.godot/imported/7.25.26 hard but what slowed.mp3-6aa38f714061de5cc62cb90bdb9ff676.mp3str"
+
+[deps]
+
+source_file="res://Sounds/7.25.26 hard but what slowed.mp3"
+dest_files=["res://.godot/imported/7.25.26 hard but what slowed.mp3-6aa38f714061de5cc62cb90bdb9ff676.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

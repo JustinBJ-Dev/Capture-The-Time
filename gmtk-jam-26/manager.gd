@@ -27,7 +27,7 @@ var pen1_played: bool = false
 var pen2_played: bool = false
 
 @export_subgroup("Reward")
-@export var award_amt: float = 0.002
+@export var award_amt: float = 0.05
 
 func change_camera() -> void:
 	if DoubleLevel == true:

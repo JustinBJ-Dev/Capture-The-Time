@@ -2,12 +2,13 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://w72kqchgsqx7"
-valid=false
+uid="uid://c2qfn4k6g2a5a"
+path="res://.godot/imported/7.25.26 hard but what.mp3-537923c6f1ef046aa9a56b7a495a53cf.mp3str"
 
 [deps]
 
 source_file="res://Sounds/Songs/7.25.26 hard but what.mp3"
+dest_files=["res://.godot/imported/7.25.26 hard but what.mp3-537923c6f1ef046aa9a56b7a495a53cf.mp3str"]
 
 [params]
 

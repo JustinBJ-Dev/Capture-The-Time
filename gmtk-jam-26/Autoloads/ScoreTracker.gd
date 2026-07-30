@@ -1,6 +1,11 @@
 extends Node
 
+var DEBUG_grade: String
+
 var got_s_rank: bool = false
+
+var first_b_rank: bool = false
+var got_b_rank: bool = false
 
 var totalCoins: float = 0
 var coinsCollects: float = 0
@@ -20,6 +25,7 @@ func _ready():
 
 func _process(delta):
 	time_took += delta
+	active_score()
 
 func reset() -> void:
 	totalCoins = 0
@@ -50,3 +56,21 @@ func start_game():
 	reset()
 	if Song_Manager.current_song == null:
 		Song_Manager.play(Song_Manager.Normal_Song)
+
+
+func active_score() -> void:
+	var score = CoinScore - time_penalty + awardScore
+	print(score)
+	if score >= 1.0 && coinsCollects / totalCoins == 1 && time_penalty == 0.0:
+		DEBUG_grade = "S"
+	elif score >= 0.98:
+		DEBUG_grade = "A"
+	elif score >= 0.7:
+		DEBUG_grade = "B"
+	elif score >= 0.5:
+		DEBUG_grade = "C"
+	elif score > 0.3:
+		DEBUG_grade = "D"
+	else:
+		DEBUG_grade = "F"
+	pass

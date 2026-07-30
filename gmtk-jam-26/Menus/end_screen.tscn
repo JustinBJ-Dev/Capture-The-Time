@@ -14,7 +14,8 @@
 [ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="10_1q2y6"]
 [ext_resource type="Theme" uid="uid://dxca3kuo1yi3g" path="res://Menus/dropdown.tres" id="10_4kttn"]
 
-[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "TauntLabel", "RestartLabel", "MUSIC", "SFX_S", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
+[node name="End Screen" type="Control" unique_id=1962183295 node_paths=PackedStringArray("TokensLabel", "SecondsLabel", "MusicMenu", "TauntLabel", "TrackBLabel", "PlayNext", "MUSIC", "SFX_S", "S_texture", "A_texture", "B_texture", "C_texture", "D_texture", "F_texture")]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,15 +25,16 @@ grow_vertical = 2
 script = ExtResource("1_tkeyo")
 TokensLabel = NodePath("HBoxContainer/VBoxContainer/TokenLabel")
 SecondsLabel = NodePath("HBoxContainer/VBoxContainer/TimeTook Label")
-MusicMenu = NodePath("VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music")
+MusicMenu = NodePath("VBoxContainer2/CanvasLayer/HBoxContainer/VBoxContainer/Choose_Music")
 TauntLabel = NodePath("VBoxContainer2/taunt")
-RestartLabel = NodePath("HBoxContainer/VBoxContainer/RESTART TIMER")
+TrackBLabel = NodePath("HBoxContainer/VBoxContainer/RESTARTLABEL")
+PlayNext = NodePath("HBoxContainer/VBoxContainer/RESTART TIMER")
 MUSIC = NodePath("HBoxContainer2/VBoxContainer/MUSIC")
 SFX_S = NodePath("HBoxContainer2/VBoxContainer/SFX")
 S_texture = NodePath("VBoxContainer2/VBoxContainer/Letter S")
-A_Target_Score = 0.97
+A_Target_Score = 0.98
 A_texture = NodePath("VBoxContainer2/VBoxContainer/Letter A")
-B_Target_Score = 0.83
+B_Target_Score = 0.7
 B_texture = NodePath("VBoxContainer2/VBoxContainer/Letter B")
 C_Target_Score = 0.5
 C_texture = NodePath("VBoxContainer2/VBoxContainer/Letter C")
@@ -90,13 +92,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Engage" type="Label" parent="VBoxContainer2" unique_id=1662383295]
-layout_mode = 2
-size_flags_vertical = 0
-theme_override_fonts/font = ExtResource("8_6u8ri")
-text = "Post Your Best Time, Score, and Grade in the Comments!!!"
-horizontal_alignment = 2
-
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2" unique_id=546560866]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
@@ -107,6 +102,7 @@ layout_mode = 2
 texture = ExtResource("2_o30kn")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="Letter A" type="TextureRect" parent="VBoxContainer2/VBoxContainer" unique_id=454278068]
 visible = false
@@ -114,6 +110,7 @@ layout_mode = 2
 texture = ExtResource("1_q8xdl")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="Letter B" type="TextureRect" parent="VBoxContainer2/VBoxContainer" unique_id=1319326437]
 visible = false
@@ -121,6 +118,7 @@ layout_mode = 2
 texture = ExtResource("2_tkeyo")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="Letter C" type="TextureRect" parent="VBoxContainer2/VBoxContainer" unique_id=806984344]
 visible = false
@@ -128,6 +126,7 @@ layout_mode = 2
 texture = ExtResource("3_o30kn")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="Letter D" type="TextureRect" parent="VBoxContainer2/VBoxContainer" unique_id=1112678599]
 visible = false
@@ -135,6 +134,7 @@ layout_mode = 2
 texture = ExtResource("4_c2jle")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="Letter F" type="TextureRect" parent="VBoxContainer2/VBoxContainer" unique_id=908203739]
 visible = false
@@ -142,6 +142,7 @@ layout_mode = 2
 texture = ExtResource("5_h501e")
 expand_mode = 3
 stretch_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="taunt" type="Label" parent="VBoxContainer2" unique_id=1174185758]
 layout_mode = 2
@@ -152,26 +153,32 @@ text = "Maybe collect some of them clocks."
 horizontal_alignment = 1
 autowrap_trim_flags = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=31607545]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 3
-theme = ExtResource("10_4kttn")
+[node name="CanvasLayer" type="CanvasLayer" parent="VBoxContainer2" unique_id=1983667050]
 
-[node name="Try again" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1470788077]
-layout_mode = 2
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2/CanvasLayer" unique_id=31607545]
+offset_left = 132.0
+offset_top = 225.0
+offset_right = 347.0
+offset_bottom = 270.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme = ExtResource("10_4kttn")
+
+[node name="Try again" type="Button" parent="VBoxContainer2/CanvasLayer/HBoxContainer" unique_id=1470788077]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "Play Again"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/HBoxContainer" unique_id=1419283197]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2/CanvasLayer/HBoxContainer" unique_id=1419283197]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 8
 
-[node name="Choose_Music" type="OptionButton" parent="VBoxContainer2/HBoxContainer/VBoxContainer" unique_id=1412909012]
+[node name="Choose_Music" type="OptionButton" parent="VBoxContainer2/CanvasLayer/HBoxContainer/VBoxContainer" unique_id=1412909012]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme = ExtResource("10_4kttn")
 theme_override_fonts/font = ExtResource("8_6u8ri")
 selected = 0
@@ -192,50 +199,61 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 165.0
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=822892011]
 layout_mode = 2
 size_flags_horizontal = 3
+metadata/_edit_lock_ = true
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer" unique_id=1410734971]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 texture = ExtResource("8_c2jle")
+metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1889704990]
 layout_mode = 2
 text = "Clocks Collected:"
 label_settings = ExtResource("10_1q2y6")
 clip_text = true
+metadata/_edit_lock_ = true
 
 [node name="TokenLabel" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1412404499]
 layout_mode = 2
 text = "10/50"
 label_settings = ExtResource("10_1q2y6")
+metadata/_edit_lock_ = true
 
 [node name="Label3" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=970266016]
 layout_mode = 2
 text = "Time Took:"
 label_settings = ExtResource("10_1q2y6")
+metadata/_edit_lock_ = true
 
 [node name="TimeTook Label" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=335610533]
 layout_mode = 2
 text = "20.54 Seconds"
 label_settings = ExtResource("10_1q2y6")
+metadata/_edit_lock_ = true
 
 [node name="RESTARTLABEL" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1429194225]
 visible = false
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_6u8ri")
-theme_override_font_sizes/font_size = 23
-text = "RESTARTING IN:"
+text = "Ranked A or above:
+New song was added"
+metadata/_edit_lock_ = true
 
-[node name="RESTART TIMER" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=91442120]
+[node name="RESTART TIMER" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=2106641118]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0, 0, 1)
+size_flags_horizontal = 0
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("8_6u8ri")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 10
+text = "Play Next Track"
+metadata/_edit_lock_ = true
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=150175129]
 layout_mode = 1
@@ -245,6 +263,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer2" unique_id=573944487]
 custom_minimum_size = Vector2(100, 100)
@@ -257,12 +276,14 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "Music"
+metadata/_edit_lock_ = true
 
 [node name="MUSIC" type="HSlider" parent="HBoxContainer2/VBoxContainer" unique_id=244075181]
 layout_mode = 2
 size_flags_stretch_ratio = 0.0
 max_value = 1.5
 step = 0.001
+metadata/_edit_lock_ = true
 
 [node name="SFX Vale" type="Label" parent="HBoxContainer2/VBoxContainer" unique_id=1180973623]
 layout_mode = 2
@@ -270,12 +291,27 @@ size_flags_horizontal = 0
 size_flags_vertical = 8
 theme_override_fonts/font = ExtResource("8_6u8ri")
 text = "SFX"
+metadata/_edit_lock_ = true
 
 [node name="SFX" type="HSlider" parent="HBoxContainer2/VBoxContainer" unique_id=1456257499]
 layout_mode = 2
 max_value = 1.5
 step = 0.001
+metadata/_edit_lock_ = true
 
-[connection signal="pressed" from="VBoxContainer2/HBoxContainer/Try again" to="." method="_on_button_pressed"]
-[connection signal="item_selected" from="VBoxContainer2/HBoxContainer/VBoxContainer/Choose_Music" to="." method="select_music"]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=851464082]
+
+[node name="Engage" type="Label" parent="CanvasLayer" unique_id=1662383295]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 17.0
+grow_horizontal = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("8_6u8ri")
+text = "Post Your Best Time, Score, and Grade in the Comments!!!"
+horizontal_alignment = 2
+
+[connection signal="pressed" from="VBoxContainer2/CanvasLayer/HBoxContainer/Try again" to="." method="_on_button_pressed"]
+[connection signal="item_selected" from="VBoxContainer2/CanvasLayer/HBoxContainer/VBoxContainer/Choose_Music" to="." method="select_music"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/RESTART TIMER" to="." method="_on_restart_timer_pressed"]
 [connection signal="drag_ended" from="HBoxContainer2/VBoxContainer/SFX" to="." method="_on_sfx_drag_ended"]

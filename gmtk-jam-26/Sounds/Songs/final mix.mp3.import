@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/final mix.mp3-1a4b91e5918eaf298d981c1ed0562db
 [params]
 
 loop=false
-loop_offset=0
-bpm=0
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4

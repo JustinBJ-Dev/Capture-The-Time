@@ -7,8 +7,8 @@ var score: float
 @export var SecondsLabel: Label
 @export var MusicMenu: OptionButton
 @export var TauntLabel: Label
-@export var RestartLabel: Label
-var restarttimer: float = 30.0
+@export var TrackBLabel: Label
+@export var PlayNext: Button
 
 @export_group("Sounds")
 @export var MUSIC: HSlider
@@ -19,7 +19,7 @@ var restarttimer: float = 30.0
 @export var S_Target_Score: float = 1
 @export var S_texture: TextureRect
 @export_subgroup("A")
-@export var A_Target_Score: float = 0.9
+@export var A_Target_Score: float = 90.9
 @export var A_texture: TextureRect
 @export_subgroup("B")
 @export var B_Target_Score: float = 0.8
@@ -55,20 +55,31 @@ func display_seconds_took() -> void:
 func scoring_logic() -> void:
 	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty + Score_Tracker.awardScore
 	
-	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && Score_Tracker.time_penalty == 0 or (score >= 1.8):
+	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && (Score_Tracker.time_penalty == 0 or (score >= 1.8)):
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
+		if Score_Tracker.first_b_rank == false:
+			Score_Tracker.first_b_rank = true
+			Song_Manager.Normal_Song.play_next = Song_Manager.Hard
+			TrackBLabel.visible = true
+			PlayNext.visible = true
 		taunt("S")
-	elif score >= A_Target_Score && (Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.8:
+	elif score >= A_Target_Score && ((Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.7):
 		A_texture.visible = true
 		taunt("A")
+		if Score_Tracker.first_b_rank == false:
+			Score_Tracker.first_b_rank = true
+			Song_Manager.Normal_Song.play_next = Song_Manager.Hard
+			Score_Tracker.got_b_rank = true
+			TrackBLabel.visible = true
+			PlayNext.visible = true
 	elif score >= B_Target_Score:
 		B_texture.visible = true
 		taunt("B")
 	elif score >= C_Target_Score:
 		C_texture.visible = true
 		taunt("C")
-	elif score > D_Target_Score and ((Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.25 or (Score_Tracker.time_penalty < 0.25)):
+	elif score > D_Target_Score:
 		D_texture.visible = true
 		taunt("D")
 	else:
@@ -83,16 +94,19 @@ func display_music():
 
 func select_music(option : int) -> void:
 	if option == 1:
-		Song_Manager.play(Song_Manager.Normal_Song)
+		Song_Manager.slowed_and_reverb()
 	elif option == 2:
-		Song_Manager.play(Song_Manager.Slowed_And_Reverb)
+		Song_Manager.slowed_and_reverb()
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if Input.is_action_just_pressed("Jump"):
 		Score_Tracker.start_game()
-	
+	if Score_Tracker.got_b_rank == true:
+		TrackBLabel.visible = true
+		PlayNext.visible = true
+		
 	pass
 
 func _on_button_pressed():
@@ -138,3 +152,8 @@ func taunt(grade : StringName) -> void:
 		TauntLabel.text = "Congrats. You've reached the top"
 		pass
 	pass
+
+
+func _on_restart_timer_pressed():
+	Song_Manager.play(Song_Manager.current_song.play_next)
+	pass # Replace with function body.
