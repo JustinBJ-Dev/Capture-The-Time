@@ -21,13 +21,17 @@ var flag_count : int = 0
 var penTimer: float = 0
 @export var pen_1: float = 5
 @export var pen_1_amt: float = 0.04
+var has_been_pen_1: bool = false
 var pen1_played: bool = false
 @export var pen_2: float = 10
 @export var pen_2_amt: float = 0.1
+var has_been_pen_2: bool = false
 var pen2_played: bool = false
 
 @export_subgroup("Reward")
 @export var award_amt: float = 0.05
+
+
 
 func change_camera() -> void:
 	if DoubleLevel == true:
@@ -40,8 +44,6 @@ func change_camera() -> void:
 func _ready():
 	Song_Manager.backup_song()
 	
-	
-	start_counting()
 	for i in get_children():
 		if i is Coin:
 			i.Coin_Collected.connect(Coin_Manager.coins_collected)
@@ -52,6 +54,8 @@ func _ready():
 		elif i is Portal:
 			i.LevelFinished.connect(_change_scene)
 	
+	start_counting()
+	
 	LevelTimer.timeout.connect(_time_penalty)
 	LevelTimer.timeout.connect(_change_scene)
 	pass # Replace with function body.
@@ -59,6 +63,7 @@ func _ready():
 func start_counting() -> void:
 	#("ITS A COMIN")
 	Score_Tracker.start_tracking()
+	Score_Tracker.active_score()
 	Score_Tracker.first_penalty = false
 	Score_Tracker.second_penalty = false
 
@@ -77,6 +82,7 @@ func _process(delta):
 		if pen1_played == false:
 			SFX.play_sound("Penalty")
 			pen1_played = true
+			
 		
 	if  penTimer > pen_2 && Score_Tracker.first_penalty == true:
 		Score_Tracker.second_penalty = true
@@ -85,7 +91,7 @@ func _process(delta):
 			pen2_played = true
 			
 	
-		
+	penalties()
 	change_camera()
 	pass
 
@@ -97,18 +103,28 @@ func add_time(time : float) -> void:
 	pass
 
 func penalties() -> void:
-	if penTimer > pen_1:
+	if penTimer > pen_1 && has_been_pen_1 == false:
 		Score_Tracker.penalize(pen_1_amt)
-	if  penTimer > pen_2:
+		Score_Tracker.awardScore -= 0.05
+		has_been_pen_1 = true
+		Score_Tracker.active_score()
+		return
+	if  penTimer > pen_2 && has_been_pen_2 == false:
 		Score_Tracker.penalize(pen_2_amt)
+		Score_Tracker.awardScore -= 0.05
+		has_been_pen_2 = true
+		Score_Tracker.active_score()
+		return
 	pass
 
 func awards() -> void:
 	if penTimer < pen_1:
 		Score_Tracker.reward(award_amt)
+		if Score_Tracker.grade == "F":
+			Score_Tracker.afffect_direct_score(0.4)
 
 func _time_penalty() -> void:
-	Score_Tracker.penalize(0.5)
+	Score_Tracker.afffect_direct_score(-0.2)
 
 func _on_flag_collected():
 	flag_count -= 1
@@ -119,7 +135,6 @@ func _on_flag_collected():
 
 func _change_scene() -> void:
 	
-	penalties()
 	awards()
 	Score_Tracker.stop_tracking()
 	if testing == true:

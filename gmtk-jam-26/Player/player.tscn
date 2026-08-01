@@ -215,12 +215,14 @@ metadata/_custom_type_script = "uid://bmkj0u6wa6gfx"
 
 [node name="SlideCast" type="RayCast2D" parent="." unique_id=1158410337]
 position = Vector2(-8, 0)
+enabled = false
 target_position = Vector2(0, -15)
 collision_mask = 2
 hit_from_inside = true
 
 [node name="SlideCastRight" type="RayCast2D" parent="." unique_id=630613366]
 position = Vector2(8, 0)
+enabled = false
 target_position = Vector2(0, -15)
 collision_mask = 2
 hit_from_inside = true

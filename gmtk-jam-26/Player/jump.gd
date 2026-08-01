@@ -58,6 +58,9 @@ func physics_update(delta: float) -> void:
 	elif parent.is_on_floor() and timer <= 0:
 		switch_state.emit(idle)
 	
+	if parent.velocity.y > 0 or parent.is_on_ceiling():
+		switch_state.emit(falling)
+	
 
 
 func handle_short_hop(delta: float) -> void:
@@ -68,5 +71,5 @@ func handle_short_hop(delta: float) -> void:
 	
 	
 	if !Input.is_action_pressed("Jump") and short_hop_counter > short_hop_time and short_hop == false and parent.velocity.y < 0:
-		parent.velocity.y = 0
+		switch_state.emit(falling)
 		

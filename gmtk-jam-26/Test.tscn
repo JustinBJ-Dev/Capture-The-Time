@@ -15,6 +15,7 @@
 [node name="Manager" type="Node2D" parent="." unique_id=854194131 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_2au82")
 NextScene = &"res://Menus/end_screen.tscn"
+testing = true
 LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")

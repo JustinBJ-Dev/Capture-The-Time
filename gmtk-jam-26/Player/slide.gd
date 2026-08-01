@@ -14,6 +14,8 @@ var flip: bool = false
 func enter_state() -> void:
 	counting_timer = timer
 	parent.enable_horizantal_movement = true
+	parent.slideCast.enabled = true
+	parent.slideCast_Right.enabled = true
 	parent.standard_collider_enabled(false)
 	parent.play_animation("NewSlide")
 	
@@ -58,4 +60,6 @@ func flip_dir() -> void:
 
 func exit_state() -> void:
 	parent.standard_collider_enabled(true)
+	parent.slideCast.enabled = false
+	parent.slideCast_Right.enabled = false
 	counting_timer = timer

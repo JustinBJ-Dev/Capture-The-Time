@@ -28,20 +28,19 @@ var falling: bool = false
 
 
 func enter_state() -> void:
-	
 	parent.enable_horizantal_movement = true
-	
+	parent.velocity.y = 0
 
 func physics_update(delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)
+	
+	parent.velocity.y *= 1.025
 	timer -= 0.1
 	
 	parent.speed = lerp(parent.speed, air_speed*parent.x_movement, air_resist)
 	#(timer < -0.5)
-	if parent.velocity.y <= 0:
-		parent.play_animation("Up")
-	else:
-		parent.play_animation("Down")
+	
+	parent.play_animation("Down")
 	
 	if Input.is_action_just_pressed("Jump") && parent.coyote_jumper == true:
 		switch_state.emit(jump)
@@ -51,7 +50,7 @@ func physics_update(delta: float) -> void:
 	elif parent.is_on_floor() and timer <= 0:
 		switch_state.emit(idle)
 	
-	
+	print(parent.velocity.y)
 	
 
 func  exit_state() -> void:

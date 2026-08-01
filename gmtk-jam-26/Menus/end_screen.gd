@@ -53,9 +53,10 @@ func display_seconds_took() -> void:
 	pass
 
 func scoring_logic() -> void:
-	score = Score_Tracker.CoinScore - Score_Tracker.time_penalty + Score_Tracker.awardScore
+	Score_Tracker.active_score()
+	Score_Tracker.score
 	
-	if score >= S_Target_Score && (Score_Tracker.coinsCollects == Score_Tracker.totalCoins) && (Score_Tracker.time_penalty == 0 or (score >= 1.8)):
+	if Score_Tracker.grade == "S":
 		S_texture.visible = true
 		Score_Tracker.got_s_rank = true
 		if Score_Tracker.first_b_rank == false:
@@ -64,7 +65,7 @@ func scoring_logic() -> void:
 			TrackBLabel.visible = true
 			PlayNext.visible = true
 		taunt("S")
-	elif score >= A_Target_Score && ((Score_Tracker.coinsCollects / Score_Tracker.totalCoins) > 0.7):
+	elif Score_Tracker.grade == "A":
 		A_texture.visible = true
 		taunt("A")
 		if Score_Tracker.first_b_rank == false:
@@ -73,16 +74,16 @@ func scoring_logic() -> void:
 			Score_Tracker.got_b_rank = true
 			TrackBLabel.visible = true
 			PlayNext.visible = true
-	elif score >= B_Target_Score:
+	elif Score_Tracker.grade == "B":
 		B_texture.visible = true
 		taunt("B")
-	elif score >= C_Target_Score:
+	elif Score_Tracker.grade == "C":
 		C_texture.visible = true
 		taunt("C")
-	elif score > D_Target_Score:
+	elif Score_Tracker.grade == "D":
 		D_texture.visible = true
 		taunt("D")
-	else:
+	elif  Score_Tracker.grade == "F":
 		F_texture.visible = true
 		taunt("F")
 
