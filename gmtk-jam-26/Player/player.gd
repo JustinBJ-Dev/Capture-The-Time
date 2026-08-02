@@ -26,6 +26,7 @@ var coyote_jumper: bool
 @export_subgroup("Sliding")
 @export var slideCast: RayCast2D
 @export var slideCast_Right: RayCast2D
+@export var slideArea: Area2D
 var is_sliding: bool = false
 
 @export_subgroup("Buffers")
@@ -50,7 +51,7 @@ func _ready():
 func set_respawn() -> void:
 	respawn_coordnates = respawn_point.global_position
 
-func _process(delta):
+func _process(_delta):
 	time_label.text = str(Score_Tracker.current_level_time).pad_decimals(1)
 	update_label()
 	
@@ -58,7 +59,6 @@ func _process(delta):
 		#death(self)
 
 func _physics_process(delta):
-	
 	
 	if enable_horizantal_movement == true:
 		hori_movement(delta)
@@ -158,7 +158,7 @@ func handle_gravity(delta: float) -> void:
 		velocity.y = max_fall_speed
 	pass
 
-func death(body: Node2D ) -> void:
+func death(_body: Node2D ) -> void:
 	self.global_position = respawn_coordnates
 	Score_Tracker.awardScore -= 0.05
 	Score_Tracker.CoinScore -= 0.02

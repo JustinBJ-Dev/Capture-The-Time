@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://yg666eedqq2n" path="res://GUI/time_label.gd" id="1_ngov7"]
 [ext_resource type="LabelSettings" uid="uid://coq7wne7ovjya" path="res://Autoloads/pixel font.tres" id="2_gtemd"]
+[ext_resource type="FontFile" uid="uid://dxj25f6sbcsqc" path="res://font/PixelGame-R9AZe.otf" id="2_q5qj4"]
 
-[node name="TimeLabel" type="CanvasLayer" unique_id=504446602 node_paths=PackedStringArray("timelabel")]
+[node name="ScoreLabel" type="CanvasLayer" unique_id=504446602 node_paths=PackedStringArray("timelabel", "gradelabel")]
 script = ExtResource("1_ngov7")
-timelabel = NodePath("Control/Label")
+timelabel = NodePath("Control/HBoxContainer/VBoxContainer/TimeLabel")
+gradelabel = NodePath("Control/HBoxContainer/VBoxContainer/GradeLabel")
 
 [node name="Control" type="Control" parent="." unique_id=425830078]
 layout_mode = 3
@@ -15,11 +17,29 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control" unique_id=1211681064]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=1981725186]
+layout_mode = 1
+offset_right = 75.0
+offset_bottom = 40.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(16, 0)
-text = "Level Timer"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=450786342]
+layout_mode = 2
+
+[node name="TimeLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer" unique_id=1211681064]
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_q5qj4")
+theme_override_font_sizes/font_size = 24
+text = "LEvel timer"
 label_settings = ExtResource("2_gtemd")
+
+[node name="GradeLabel" type="Label" parent="Control/HBoxContainer/VBoxContainer" unique_id=452285002]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_q5qj4")
+theme_override_font_sizes/font_size = 32
+text = "Grade"

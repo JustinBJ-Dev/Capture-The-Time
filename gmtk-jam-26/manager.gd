@@ -3,6 +3,7 @@ class_name  Manager extends Node2D
 @export var NextScene: StringName = &"FILL ME"
 @export var straightToEnd : bool = false
 @export var testing : bool
+@export var firstLevel : bool = false
 
 @export_group("Double Level")
 @export var DoubleLevel: bool = false
@@ -16,6 +17,7 @@ class_name  Manager extends Node2D
 @export var Coin_Manager: CoinManager
 @export var LevelPortal: Portal
 var flag_count : int = 0
+var room_coins : int = 0
 
 @export_group("Penalty Timer")
 var penTimer: float = 0
@@ -56,6 +58,11 @@ func _ready():
 	
 	start_counting()
 	
+	if firstLevel == true:
+		TimerLabel.gradelabel.visible = false
+	else:
+		TimerLabel.gradelabel.visible = true
+	
 	LevelTimer.timeout.connect(_time_penalty)
 	LevelTimer.timeout.connect(_change_scene)
 	pass # Replace with function body.
@@ -71,7 +78,8 @@ func _process(delta):
 	if Input.is_action_just_pressed("Restart"):
 		Score_Tracker.start_game()
 	
-	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1)
+	TimerLabel.timelabel.text = str(LevelTimer.time_left).pad_decimals(1) 
+	TimerLabel.gradelabel.text = Score_Tracker.grade
 	penTimer += delta
 	
 	Score_Tracker.current_level_time = LevelTimer.wait_time
@@ -107,12 +115,14 @@ func penalties() -> void:
 		Score_Tracker.penalize(pen_1_amt)
 		Score_Tracker.awardScore -= 0.05
 		has_been_pen_1 = true
+		Score_Tracker.can_get_S = false
 		Score_Tracker.active_score()
 		return
 	if  penTimer > pen_2 && has_been_pen_2 == false:
 		Score_Tracker.penalize(pen_2_amt)
 		Score_Tracker.awardScore -= 0.05
 		has_been_pen_2 = true
+		Score_Tracker.can_get_S = false
 		Score_Tracker.active_score()
 		return
 	pass
@@ -133,8 +143,12 @@ func _on_flag_collected():
 		LevelPortal.Enabled = true
 		SFX.play_sound("Door")
 
+func _all_coins_collected() -> void:
+	if Score_Tracker.coinsCollects / Score_Tracker.totalCoins != 1:
+		Score_Tracker.can_get_S = false
+
 func _change_scene() -> void:
-	
+	_all_coins_collected()
 	awards()
 	Score_Tracker.stop_tracking()
 	if testing == true:

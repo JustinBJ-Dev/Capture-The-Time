@@ -6,15 +6,9 @@ signal Coin_Collected
 func _ready():
 	anim.play("default")
 	
-	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
-
-
-func _on_body_entered(body):
+func _on_body_entered(_body):
 	emit_signal("Coin_Collected")
 	SFX.play_sound("Coin")
 	Score_Tracker.afffect_direct_score(0.05)

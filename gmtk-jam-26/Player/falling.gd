@@ -31,7 +31,7 @@ func enter_state() -> void:
 	parent.enable_horizantal_movement = true
 	parent.velocity.y = 0
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)
 	
 	parent.velocity.y *= 1.025
@@ -50,7 +50,6 @@ func physics_update(delta: float) -> void:
 	elif parent.is_on_floor() and timer <= 0:
 		switch_state.emit(idle)
 	
-	print(parent.velocity.y)
 	
 
 func  exit_state() -> void:

@@ -3,6 +3,7 @@ extends Node
 var DEBUG_grade: String
 
 var got_s_rank: bool = false
+var can_get_S: bool = true
 
 var first_b_rank: bool = false
 var got_b_rank: bool = false
@@ -23,7 +24,7 @@ var first_penalty: bool
 var second_penalty: bool
 
 var score: float = 0.7
-var grade: String = "A"
+var grade: String = "5"
 
 func _ready():
 	set_process(false)
@@ -37,9 +38,11 @@ func reset() -> void:
 	coinsCollects = 0
 	time_took = 0
 	time_penalty = 0
+	awardScore = 0
 	CoinScore = 0
-	score = 0
-	grade = "A"
+	score = 0.5
+	can_get_S = true
+	grade = "F"
 
 func start_tracking():
 	set_process(true)
@@ -53,6 +56,8 @@ func stop_tracking():
 func penalize(amount : float) -> void:
 	time_penalty += amount
 	time_penalty = clampf(time_penalty, -1, 0.3)
+	if time_penalty > 0:
+		can_get_S = false
 	pass
 
 func reward(amount : float) -> void:
@@ -61,7 +66,6 @@ func reward(amount : float) -> void:
 
 func afffect_direct_score(amount : float) -> void:
 	score += amount
-	print_debug(score)
 	active_score()
 
 func start_game():
@@ -70,6 +74,8 @@ func start_game():
 	start_tracking()
 	if Song_Manager.current_song == null:
 		Song_Manager.play(Song_Manager.Normal_Song)
+	
+	
 
 
 func active_score() -> void:

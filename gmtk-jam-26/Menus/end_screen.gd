@@ -101,7 +101,7 @@ func select_music(option : int) -> void:
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta):
 	if Input.is_action_just_pressed("Jump"):
 		Score_Tracker.start_game()
 	if Score_Tracker.got_b_rank == true:

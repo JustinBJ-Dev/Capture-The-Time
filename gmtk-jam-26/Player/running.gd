@@ -16,7 +16,7 @@ func enter_state() -> void:
 	parent.enable_horizantal_movement = true
 	parent.play_animation("Run")
 
-func update(delta: float) -> void:
+func update(_delta: float) -> void:
 	parent.x_movement = snapped(Input.get_axis("Left", "Right"), 1.0)
 	
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
@@ -25,7 +25,7 @@ func update(delta: float) -> void:
 	if Input.is_action_just_pressed("Slide"):
 		switch_state.emit(Slide)
 
-func physics_update(delta: float) -> void:
+func physics_update(_delta: float) -> void:
 	if Input.is_action_just_pressed("Jump") and parent.coyote_jumper == true:
 		switch_state.emit(Jump)
 	elif !parent.is_on_floor():

@@ -125,7 +125,11 @@ height = 6.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_pj23d"]
 radius = 4.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "respawn_point", "time_label", "ledgeCast", "slideCast", "slideCast_Right")]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pj23d"]
+radius = 4.0
+height = 16.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1544653373 node_paths=PackedStringArray("sprite", "respawn_point", "time_label", "ledgeCast", "slideCast", "slideCast_Right", "slideArea")]
 z_index = 1
 collision_mask = 6
 script = ExtResource("1_onrkg")
@@ -138,6 +142,7 @@ coyote_time = 0.15
 ledgeCast = NodePath("LedgeCast")
 slideCast = NodePath("SlideCast")
 slideCast_Right = NodePath("SlideCastRight")
+slideArea = NodePath("SlideArea")
 jump_buffer_time = 0.3
 slide_buffer_time = 0.174
 
@@ -146,6 +151,7 @@ sprite_frames = SubResource("SpriteFrames_p7o00")
 animation = &"NewIdle"
 
 [node name="Standard" type="CollisionShape2D" parent="." unique_id=1272747186]
+visible = false
 position = Vector2(-2, 1)
 shape = SubResource("CapsuleShape2D_i3pqv")
 
@@ -153,10 +159,9 @@ shape = SubResource("CapsuleShape2D_i3pqv")
 position = Vector2(0, 9)
 shape = SubResource("CapsuleShape2D_p7o00")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state", "debug_label")]
+[node name="StateMachine" type="Node" parent="." unique_id=1818784544 node_paths=PackedStringArray("initail_state")]
 script = ExtResource("3_hqtel")
 initail_state = NodePath("Idle")
-debug_label = NodePath("../debuglabel")
 metadata/_custom_type_script = "uid://qvxwhy41gdev"
 
 [node name="Idle" type="Node" parent="StateMachine" unique_id=1394674497 node_paths=PackedStringArray("Run_State", "Jump_State", "Slide", "Falling", "parent")]
@@ -234,12 +239,20 @@ hit_from_inside = true
 collide_with_areas = true
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1163375579]
+visible = false
 collision_layer = 8
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=2110696849]
 position = Vector2(0, 2)
 shape = SubResource("CircleShape2D_pj23d")
+
+[node name="SlideArea" type="Area2D" parent="." unique_id=1365724466]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlideArea" unique_id=1391583066]
+position = Vector2(0, -3)
+shape = SubResource("CapsuleShape2D_pj23d")
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=460685143]
 
@@ -248,7 +261,6 @@ offset_left = -16.0
 offset_top = -46.0
 offset_right = 24.0
 offset_bottom = -23.0
-text = "Debug"
 
 [node name="TimeLabel" type="Label" parent="." unique_id=1674288433]
 z_index = 19

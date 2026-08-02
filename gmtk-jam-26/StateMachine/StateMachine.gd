@@ -31,7 +31,6 @@ func change_state(new_state: State) -> void:
 		active_state.exit_state()
 	
 	active_state = new_state
-	
 	if active_state:
 		active_state.enter_state()
 	pass

@@ -15,6 +15,7 @@
 [node name="Level 1" type="Node2D" unique_id=2044373215 node_paths=PackedStringArray("LevelTimer", "TimerLabel", "Coin_Manager", "LevelPortal")]
 script = ExtResource("1_4uhmo")
 NextScene = &"uid://w1r1x0ixi7xm"
+firstLevel = true
 LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
