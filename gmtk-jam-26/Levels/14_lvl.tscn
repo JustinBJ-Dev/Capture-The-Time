@@ -23,10 +23,13 @@ LevelTimer = NodePath("Level Timer")
 TimerLabel = NodePath("TimeLabel")
 Coin_Manager = NodePath("CoinManager")
 LevelPortal = NodePath("Portal")
-pen_1 = 17.0
+pen_1 = 18.0
 pen_2 = 25.0
 award_amt = 0.06
 metadata/_custom_type_script = "uid://byusog4cfrr2b"
+
+[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("4_ggykv")]
+wait_time = 30.0
 
 [node name="BackGround" parent="." unique_id=1515149648 instance=ExtResource("2_cu2wp")]
 color = Color(0.68570584, 0.3179483, 0.54294515, 0.60784316)
@@ -90,9 +93,6 @@ scale = Vector2(0.78074986, 9.256479)
 CW = false
 still = true
 
-[node name="Level Timer" parent="." unique_id=1977885977 instance=ExtResource("4_ggykv")]
-wait_time = 30.0
-
 [node name="CoinManager" type="Node" parent="." unique_id=527840581 node_paths=PackedStringArray("LevelManager")]
 script = ExtResource("5_od1d4")
 LevelManager = NodePath("..")
@@ -121,7 +121,7 @@ anchor_mode = 0
 position = Vector2(944, 112)
 
 [node name="Player" parent="." unique_id=1544653373 instance=ExtResource("9_edekv")]
-position = Vector2(104, 96)
+position = Vector2(32, 52)
 
 [node name="Coin" parent="." unique_id=918545587 instance=ExtResource("10_7vsnv")]
 position = Vector2(24, 248)
