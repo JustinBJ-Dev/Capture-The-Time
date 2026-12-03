@@ -38,9 +38,19 @@ var pen2_played: bool = false
 func change_camera() -> void:
 	if DoubleLevel == true:
 		if DoubleMarker.global_position.x - player.global_position.x < 0:
-			camera.offset.x = 480
+			move_camera_smoothly(480)
+			#camera.offset.x = 480
 		elif DoubleMarker.global_position.x - player.global_position.x > 0:
-			camera.offset.x = 0
+			move_camera_smoothly(0)
+			#camera.offset.x = 0
+	pass
+
+
+func move_camera_smoothly(pos : float):
+	if abs(camera.offset.x - pos) > 0.1:
+		camera.offset.x = lerp(camera.offset.x, pos, 0.1)
+	else:
+		print(pos)
 	pass
 
 func _ready():
